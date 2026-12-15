@@ -1,0 +1,22 @@
+# Keep private runtime state outside public documentation
+.env
+.env.*
+!.env.example
+.venv/
+.browser-venv/
+.audio-runtime/
+.cache/
+.recovery/
+memory/
+logs/
+knowledge_base/
+conversation_archive/
+models/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+*.tar.gz
+*.key
+*.pem
