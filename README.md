@@ -23,7 +23,15 @@ ALFRED began as a personal experiment with running language models locally. The 
 
 Rather than treating a generated answer as proof of success, the project separates model proposals, user consent, execution and verification. I am building it iteratively on consumer hardware, recording what works and what still needs improvement.
 
-**[Application screenshot gallery and capture notes](screenshots/README.md)**
+![ALFRED native desktop interface](screenshots/01-desktop.png)
+
+*Actual ALFRED desktop interface running locally on Ubuntu, captured 15 December 2026.*
+
+| Native application launch | Verified procedural reuse |
+| --- | --- |
+| ![Calculator launch](screenshots/03-application-launch.png) | ![C++ procedure reuse](screenshots/04-procedural-reuse.png) |
+
+**[View all nine application screenshots and capture notes](screenshots/README.md)**
 
 ## Current development
 
