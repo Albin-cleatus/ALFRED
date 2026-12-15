@@ -119,6 +119,10 @@ See [development roadmap](docs/ROADMAP.md) for the distinction between current c
 
 Project direction, technical requirements, acceptance criteria and engineering decisions: **Albin Cleatus**. Codex has assisted with research, architecture, implementation, debugging, testing and documentation. Ollama, Qwen3, Qt, Playwright and upstream Hermes components retain their respective provenance and licenses.
 
+## Contributing
+
+Documentation corrections, reproducible evaluation ideas and scoped acceptance criteria are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and evidence standards.
+
 ## Security and licensing
 
 Local inference does not imply absolute privacy or security. Memory is opt-in, browser tasks can access the network when authorized, and native applications retain normal operating-system permissions. See [security and publication boundaries](docs/SECURITY.md). No application source license is granted by this documentation preview.
