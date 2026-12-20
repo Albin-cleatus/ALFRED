@@ -27,4 +27,4 @@ Do not attach credentials, private conversations, memory databases or raw recove
 
 A passing component test is not proof of whole-system acceptance. Avoid unsupported performance or autonomy claims.
 
-The full source-code contribution process and licensing terms will be documented when a runnable subset is released.
+Documentation contributions must be suitable for distribution under the [MIT License](LICENSE). The full application source-code contribution process and licensing terms will be documented when a runnable subset is released.

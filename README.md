@@ -11,7 +11,7 @@ An experimental local-first AI operating assistant for engineering and computer 
 ![Platform](https://img.shields.io/badge/platform-Ubuntu-253d33)
 ![Model](https://img.shields.io/badge/model-Qwen3%3A8B-253d33)
 
-[First look](#first-look) · [Architecture](#architecture) · [Engineering evidence](#engineering-evidence) · [Setup](docs/SETUP.md) · [Roadmap](docs/ROADMAP.md)
+[First look](#first-look) · [Architecture](#architecture) · [Engineering evidence](#engineering-evidence) · [Setup](docs/SETUP.md) · [Roadmap](docs/ROADMAP.md) · [Documentation license](LICENSE)
 
 </div>
 
@@ -119,13 +119,19 @@ See [development roadmap](docs/ROADMAP.md) for the distinction between current c
 
 Project direction, technical requirements, acceptance criteria and engineering decisions: **Albin Cleatus**. Codex has assisted with research, architecture, implementation, debugging, testing and documentation. Ollama, Qwen3, Qt, Playwright and upstream Hermes components retain their respective provenance and licenses.
 
+## Documentation verification
+
+[![Documentation checks](https://github.com/Albin-cleatus/ALFRED/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/Albin-cleatus/ALFRED/actions/workflows/docs.yml)
+
+Run `python scripts/check_docs.py` to check relative Markdown document and image references. This is not a runtime test of the unpublished application.
+
 ## Contributing
 
 Documentation corrections, reproducible evaluation ideas and scoped acceptance criteria are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and evidence standards.
 
 ## Security and licensing
 
-Local inference does not imply absolute privacy or security. Memory is opt-in, browser tasks can access the network when authorized, and native applications retain normal operating-system permissions. See [security and publication boundaries](docs/SECURITY.md). No application source license is granted by this documentation preview.
+Local inference does not imply absolute privacy or security. Memory is opt-in, browser tasks can access the network when authorized, and native applications retain normal operating-system permissions. See [security and publication boundaries](docs/SECURITY.md). The original authored documentation is licensed under the [MIT License](LICENSE), subject to the [scope and third-party notice](NOTICE.md). No application source license is granted by this documentation preview.
 
 ---
 
