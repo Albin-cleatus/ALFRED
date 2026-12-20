@@ -1,27 +1,72 @@
-"""Verify local Markdown links and images in the documentation preview."""
+"""Verify inline local Markdown links, images and heading anchors in the preview."""
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"!?\[[^\]\n]+\]\(([^\s)]+)\)")
+HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)\s*$", re.M)
+FENCE = re.compile(r"^ {0,3}(?:`{3,}|~{3,})")
+
+
+def markdown_text(path):
+    """Exclude fenced examples so their links and headings cannot satisfy checks."""
+    kept = []
+    fence = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = FENCE.match(line)
+        if fence:
+            if (match and match.group().strip()[0] == fence[0]
+                    and len(match.group().strip()) >= len(fence)
+                    and not line[match.end():].strip()):
+                fence = None
+        elif match:
+            fence = match.group().strip()
+        else:
+            kept.append(line)
+    return "\n".join(kept)
+
+
+def heading_anchors(text):
+    anchors = set()
+    for match in HEADING.finditer(text):
+        heading = re.sub(r"[ \t]+#+$", "", match.group(1))
+        # GitHub-style slugs for the ATX headings used in the preview.
+        base = re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
+        slug = base
+        suffix = 1
+        while slug in anchors:
+            slug = f"{base}-{suffix}"
+            suffix += 1
+        anchors.add(slug)
+    return anchors
+
+
+def check_references(root):
+    root = root.resolve()
+    count = 0
+    missing = []
+    for doc in sorted(root.rglob("*.md")):
+        if ".git" in doc.relative_to(root).parts:
+            continue
+        for match in LINK.finditer(markdown_text(doc)):
+            url = match.group(1)
+            value = urlsplit(url)
+            if value.scheme or value.netloc or not (value.path or value.fragment):
+                continue
+            target = (doc.parent / unquote(value.path)).resolve() if value.path else doc
+            count += 1
+            if not target.is_relative_to(root) or not target.exists():
+                missing.append(f"{doc.relative_to(root)}: {url}")
+                continue
+            if (value.fragment and target.suffix.lower() == ".md"
+                    and unquote(value.fragment) not in heading_anchors(markdown_text(target))):
+                missing.append(f"{doc.relative_to(root)}: {url}")
+    return count, missing
 
 
 def main():
-    count = 0
-    missing = []
-    for doc in sorted(ROOT.rglob("*.md")):
-        if ".git" in doc.parts:
-            continue
-        text = re.sub(r"```.*?```", "", doc.read_text(encoding="utf-8"), flags=re.S)
-        for match in LINK.finditer(text):
-            value = urlsplit(match.group(1))
-            if value.scheme or value.netloc or not value.path:
-                continue
-            target = (doc.parent / unquote(value.path)).resolve()
-            count += 1
-            if not target.is_relative_to(ROOT) or not target.exists():
-                missing.append(f"{doc.relative_to(ROOT)}: {match.group(1)}")
+    count, missing = check_references(ROOT)
     for error in missing:
         print(error)
     if missing:

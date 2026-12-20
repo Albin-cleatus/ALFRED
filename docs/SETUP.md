@@ -45,9 +45,11 @@ Once a runnable subset is reviewed and released, setup documentation will includ
 ```bash
 git clone https://github.com/Albin-cleatus/ALFRED.git
 cd ALFRED
+python3 scripts/check_docs.py
+python3 -m unittest discover -s scripts -v
 ```
 
-Read the README, benchmark notes and roadmap. No Codex subscription is needed for normal local inference. Development tooling is a separate concern.
+Use Python 3.12 or later for the documentation checks. Read the README, benchmark notes and roadmap. No Codex subscription is needed for normal local inference. Development tooling is a separate concern.
 
 ## 4. Safety and diagnostics
 
