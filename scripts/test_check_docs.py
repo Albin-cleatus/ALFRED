@@ -54,6 +54,23 @@ class DocumentationTests(unittest.TestCase):
                 "README.md: guide.md#hidden", "README.md: ../outside.md",
             ])
 
+    def test_links_with_titles_and_angle_bracket_destinations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "guide with spaces.md").write_text("# Overview\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                '[Guide](<guide with spaces.md#overview> "Read the guide")\n'
+                '[Guide without title](<guide with spaces.md>)\n'
+                "[Broken link](missing.md 'Broken title')\n"
+                "[Broken anchor](<guide with spaces.md#missing> (Title))\n"
+                '![Broken image](<missing image.png> "Preview")\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(check_references(root), (5, [
+                "README.md: missing.md", "README.md: guide with spaces.md#missing",
+                "README.md: missing image.png",
+            ]))
+
 
 if __name__ == "__main__":
     unittest.main()

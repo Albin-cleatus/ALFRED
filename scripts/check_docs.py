@@ -4,7 +4,10 @@ import re
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-LINK = re.compile(r"!?\[[^\]\n]+\]\(([^\s)]+)\)")
+LINK = re.compile(
+    r"!?\[[^\]\n]+\]\((<[^>\n]+>|[^\s)]+)"
+    r"(?:[ \t]+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*\)"
+)
 HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)\s*$", re.M)
 FENCE = re.compile(r"^ {0,3}(?:`{3,}|~{3,})")
 
@@ -51,6 +54,8 @@ def check_references(root):
             continue
         for match in LINK.finditer(markdown_text(doc)):
             url = match.group(1)
+            if url.startswith("<") and url.endswith(">"):
+                url = url[1:-1]
             value = urlsplit(url)
             if value.scheme or value.netloc or not (value.path or value.fragment):
                 continue
