@@ -69,7 +69,7 @@ flowchart TD
     R -. "Validated reuse" .-> P
 ```
 
-This is a high-level view of the experimental architecture. Individual paths have different verification coverage. Native application launch, for example, is not unrestricted desktop control.
+[Detailed runtime architecture diagram](screenshots/02_Runtime_Architecture.png) shows sessions, local stores, authority checks, inference and execution boundaries. This is a high-level view of the experimental architecture. Individual paths have different verification coverage. Native application launch, for example, is not unrestricted desktop control.
 
 ## Engineering evidence
 
@@ -89,7 +89,7 @@ This is a high-level view of the experimental architecture. Individual paths hav
 
 The procedure trial reused a previously tested model-origin C++ recipe. Its measured time excludes initial GUI and fixture setup; it does not measure arbitrary reasoning speed. Test counts do not establish overall autonomy.
 
-See [benchmark notes](docs/BENCHMARKS.md) for timing boundaries and retained failures.
+See [benchmark notes](docs/BENCHMARKS.md) for timing boundaries, retained failures and the [repeatable evaluation protocol](docs/EVALUATION.md) for a future runnable release.
 
 ## Development environment
 

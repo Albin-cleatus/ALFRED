@@ -71,6 +71,24 @@ class DocumentationTests(unittest.TestCase):
                 "README.md: missing image.png",
             ]))
 
+    def test_exact_path_case_and_angle_destinations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "Docs"
+            docs.mkdir()
+            (docs / "Guide with space.md").write_text("# Guide\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                "[Guide](<Docs/Guide with space.md#guide>)\n"
+                '[Guide title](Docs/Guide%20with%20space.md#guide "Read guide")\n'
+                "[Incorrect folder](docs/Guide%20with%20space.md)\n"
+                "[Incorrect file](Docs/guide%20with%20space.md)\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(check_references(root), (4, [
+                "README.md: docs/Guide%20with%20space.md",
+                "README.md: Docs/guide%20with%20space.md",
+            ]))
+
 
 if __name__ == "__main__":
     unittest.main()

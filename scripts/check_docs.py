@@ -1,5 +1,6 @@
 """Verify inline local Markdown links, images and heading anchors in the preview."""
 from pathlib import Path
+import os
 import re
 from urllib.parse import unquote, urlsplit
 
@@ -45,6 +46,21 @@ def heading_anchors(text):
     return anchors
 
 
+def exact_local_target(root, doc, path):
+    # Check the case of each path component even on a case-insensitive
+    # filesystem. GitHub serves the tree using its committed spelling.
+    candidate = Path(os.path.normpath(doc.parent / unquote(path))) if path else doc
+    if not candidate.is_relative_to(root):
+        return None
+    current = root
+    for part in candidate.relative_to(root).parts:
+        if not current.is_dir() or part not in {entry.name for entry in current.iterdir()}:
+            return None
+        current = current / part
+    resolved = current.resolve()
+    return resolved if resolved.is_relative_to(root) and resolved.exists() else None
+
+
 def check_references(root):
     root = root.resolve()
     count = 0
@@ -59,9 +75,9 @@ def check_references(root):
             value = urlsplit(url)
             if value.scheme or value.netloc or not (value.path or value.fragment):
                 continue
-            target = (doc.parent / unquote(value.path)).resolve() if value.path else doc
+            target = exact_local_target(root, doc, value.path)
             count += 1
-            if not target.is_relative_to(root) or not target.exists():
+            if target is None:
                 missing.append(f"{doc.relative_to(root)}: {url}")
                 continue
             if (value.fragment and target.suffix.lower() == ".md"

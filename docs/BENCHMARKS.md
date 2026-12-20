@@ -33,4 +33,6 @@ The owner's subsequent GUI demonstrations displayed 21.3 tokens/s for a technica
 
 These cases inform the current focus on task routing, verified artifacts, latency and recovery.
 
+[Evaluation protocol](EVALUATION.md) defines the data and checks needed to independently reproduce these results after a runnable source release.
+
 [Return to project overview](../README.md)
