@@ -10,6 +10,7 @@ An experimental local-first AI operating assistant for engineering and computer 
 ![Runtime](https://img.shields.io/badge/runtime-Ollama-253d33)
 ![Platform](https://img.shields.io/badge/platform-Ubuntu-253d33)
 ![Model](https://img.shields.io/badge/model-Qwen3%3A8B-253d33)
+[![Documentation checks](https://github.com/Albin-cleatus/ALFRED/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/Albin-cleatus/ALFRED/actions/workflows/docs.yml)
 
 [First look](#first-look) · [Architecture](#architecture) · [Engineering evidence](#engineering-evidence) · [Setup](docs/SETUP.md) · [Roadmap](docs/ROADMAP.md) · [Documentation license](LICENSE)
 
@@ -121,9 +122,12 @@ Project direction, technical requirements, acceptance criteria and engineering d
 
 ## Documentation verification
 
-[![Documentation checks](https://github.com/Albin-cleatus/ALFRED/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/Albin-cleatus/ALFRED/actions/workflows/docs.yml)
+```bash
+python scripts/check_docs.py
+python -m unittest discover -s scripts -v
+```
 
-Run `python scripts/check_docs.py` to check relative Markdown document and image references. This is not a runtime test of the unpublished application.
+These commands check local documentation links, image paths and Markdown section anchors, plus the checker's regression tests. The public application source is pending review, so runtime verification is outside the documentation CI.
 
 ## Contributing
 
