@@ -1,0 +1,3 @@
+# Documentation-only license scope
+
+The [MIT License](LICENSE) applies to the original authored text, diagrams and documentation in this public repository. Screenshots are demonstration records; third-party interface elements, trademarks and other underlying material retain their respective rights. No license is granted for ALFRED's unpublished application source, model weights, private state, upstream Hermes code or other third-party software. Ollama, Qwen3, Qt, Playwright and upstream components retain their own terms. A runnable application release remains subject to separate provenance, dependency and security review.
