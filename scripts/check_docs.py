@@ -1,4 +1,4 @@
-"""Verify inline local Markdown links, images and heading anchors in the preview."""
+"""Verify local Markdown links, images, reference destinations and heading anchors."""
 from pathlib import Path
 import os
 import re
@@ -8,6 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(
     r"!?\[[^\]\n]+\]\((<[^>\n]+>|[^\s)]+)"
     r"(?:[ \t]+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*\)"
+)
+REFERENCE = re.compile(
+    r"^ {0,3}\[(?!\^)[^\]\n]+\]:[ \t]*(<[^>\n]+>|[^\s]+)"
+    r"(?:[ \t]+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^\)\n]*\)))?[ \t]*$",
+    re.M,
 )
 HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)\s*$", re.M)
 FENCE = re.compile(r"^ {0,3}(?:`{3,}|~{3,})")
@@ -68,7 +73,10 @@ def check_references(root):
     for doc in sorted(root.rglob("*.md")):
         if ".git" in doc.relative_to(root).parts:
             continue
-        for match in LINK.finditer(markdown_text(doc)):
+        content = markdown_text(doc)
+        # Validate declared reference destinations as well as inline links.
+        # Unused definitions are still checked, since they may later be reused.
+        for match in list(LINK.finditer(content)) + list(REFERENCE.finditer(content)):
             url = match.group(1)
             if url.startswith("<") and url.endswith(">"):
                 url = url[1:-1]

@@ -21,7 +21,7 @@ Do not attach credentials, private conversations, memory databases or raw recove
 
 1. Create a branch from the current default branch.
 2. Keep each pull request focused on a coherent change.
-3. Verify local Markdown links and image references.
+3. Run `python scripts/check_docs.py` to verify local Markdown links, images, and single-line reference definitions. Use `python -m unittest discover -s scripts` to run the checker regressions.
 4. Label historical evidence, scoped demonstrations and proposed capabilities clearly.
 5. Describe what changed, how it was checked and any remaining limitations in the pull request.
 
