@@ -89,6 +89,25 @@ class DocumentationTests(unittest.TestCase):
                 "README.md: Docs/guide%20with%20space.md",
             ]))
 
+    def test_reference_style_destinations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "guide with space.md").write_text("# Guide\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                "[Read][guide]\n![Example][image]\n[unused][]\n"
+                "[guide]: <guide with space.md#guide> \"Guide\"\n"
+                "[image]: missing.png\n"
+                "[unused]: <guide with space.md#absent>\n"
+                "[external]: https://example.com/\n"
+                "[^1]: Footnote prose.\n"
+                "```markdown\n[example]: missing.md\n```\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(check_references(root), (3, [
+                "README.md: missing.png",
+                "README.md: guide with space.md#absent",
+            ]))
+
 
 if __name__ == "__main__":
     unittest.main()
