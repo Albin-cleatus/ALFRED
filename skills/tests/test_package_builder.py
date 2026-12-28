@@ -22,6 +22,8 @@ class PackageBuilderTests(unittest.TestCase):
         self.assertFalse(builder.safe_member("bad;name.md"))
         self.assertFalse(builder.safe_member("bad$name.md"))
         self.assertFalse(builder.safe_member("-leading.md"))
+        self.assertFalse(builder.safe_member("bad\\name.md"))
+        self.assertFalse(builder.safe_member("bad:name.md"))
 
     def test_verify_package_accepts_valid_skill_zip(self):
         with tempfile.TemporaryDirectory() as temp:
