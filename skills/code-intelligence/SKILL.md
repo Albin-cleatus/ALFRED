@@ -36,3 +36,32 @@ For an audit, report repository and revision, architecture or execution path, fi
 
 ## Failure handling
 If a file is missing, a tool lacks access, tests cannot run or the environment differs from production, state the limitation. Do not infer unseen code from documentation. Do not present a proposed patch as merged or deployed.
+
+## Evidence and quality controls
+
+### Repository evidence ledger
+For each finding, record:
+- Finding ID and severity: critical, high, medium or low
+- Repository and exact commit or revision
+- File path and line range, or a clear statement that line locators were unavailable
+- Observed code or configuration
+- User impact and exploitability or failure mode
+- Reproduction status: reproduced, statically inferred, not reproduced or blocked
+- Minimal remediation and regression test
+
+Do not label an issue confirmed if only documentation or a filename suggests it. Do not claim exploitability without a safe, authorised reproduction.
+
+### Review procedure
+1. Record the exact revision and inspection scope.
+2. Inspect instructions, manifests, entry points, security boundaries and tests.
+3. Trace data from untrusted input to sensitive sinks.
+4. Compare implementation against documented guarantees.
+5. Check tests actually assert the behaviour described by their names.
+6. Separate confirmed defects from risks and questions.
+7. Propose minimal fixes and targeted regression tests.
+
+### Structured output
+Order findings by severity. Each finding must contain: title, severity, confidence, evidence, impact, reproduction status, remediation and regression test. Follow with inspected scope, commands actually run, tests and exit codes, uninspected areas and residual risk.
+
+### Command execution record
+For every command, record the exact command, working directory, environment, exit code and relevant output. If execution is unavailable or unsafe, use static analysis and explicitly mark runtime behaviour unverified. Never report a test as passed based on reading its source.
