@@ -1,8 +1,10 @@
 {
-  "product": "ALFRED Skills",
+  "product": "ALFRED Intelligence Skills",
   "release": "0.2.0-rc.1",
   "status": "release-candidate",
-  "licence": "Proprietary commercial licence; owner approval and qualified legal review required before sale",
+  "listing_model": "free",
+  "future_paid_price_usd": 5,
+  "licence": "Free Agensi listing; creator retains intellectual property subject to the Agensi platform distribution terms and buyer licence",
   "core_included": false,
   "packages": [
     {
