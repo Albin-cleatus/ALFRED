@@ -1,25 +1,33 @@
-# ALFRED Skills — Commercial Licence (Draft)
+# ALFRED Skills — Creator Ownership and Distribution Notice
 
-Copyright (c) 2026 ALFRED project owner. All rights reserved.
+Copyright (c) 2026 Albin Cleatus. All rights reserved, subject to applicable law and the rights of identified third-party materials.
 
-## Ownership
-The licensor retains all right, title and interest in ALFRED Skills, including instructions, documentation, packaging, branding and derivative improvements, except separately identified third-party material. ALFRED Core is separate and is not licensed or included.
+## Author and ownership
 
-## Marketplace distribution
-The licensor may grant approved marketplaces a non-exclusive worldwide licence to host, reproduce, display, market and distribute packages solely to fulfil sales and downloads. The marketplace creator agreement must be reviewed and accepted separately. This draft does not bind a marketplace.
+ALFRED Skills is an independent product authored and owned by Albin Cleatus. The author retains all intellectual property rights in the original ALFRED Skills instructions, documentation, original packaging and original product materials, except for third-party material identified with its own licence.
 
-## Buyer licence
-Subject to payment and applicable marketplace terms, each buyer receives a personal, non-exclusive, non-transferable and non-sublicensable licence to use the purchased skill with compatible AI agent software for personal or internal business purposes.
+This notice does not claim ownership of third-party software, models, services, standards, trademarks or other materials referenced by the skills.
 
-The buyer may not resell, redistribute, publish, sublicense, share access to, or create a competing product from the package or its substantial contents, except where applicable law provides otherwise.
+ALFRED Core is a separate project. It is not included in ALFRED Skills, is not licensed by this notice and is not transferred to Agensi or any buyer.
 
-## Core separation
-No ALFRED Core source code, model weights, private configuration, runtime, credentials, infrastructure or trademarks are included or licensed.
+## Agensi distribution
 
-## Limitations
-Results depend on the buyer's agent host, model, tools, permissions and inputs. No guarantee is made that every host supports every workflow or that outputs are error-free. Mandatory consumer rights and liabilities are not excluded.
+If and when the creator lists this product on Agensi, the creator grants Agensi only the non-exclusive, worldwide platform licence described in the Agensi Terms of Service, currently Section 8.1, for displaying, distributing and delivering the listed skill through the Agensi platform and agent connection.
 
-## Review required
-Final governing law, dispute process, consumer rights, tax treatment and mandatory disclosures must be confirmed by the owner and qualified counsel before sale.
+The creator retains ownership. This notice does not grant Agensi exclusivity, ownership, or rights beyond the applicable platform agreement. The current Agensi terms control the platform relationship and may change.
 
-**DRAFT — NOT LEGAL ADVICE.** This is a proposed commercial framework, not a substitute for legal review or binding marketplace terms.
+## Buyer use
+
+Buyer access and use are governed by Agensi's applicable buyer terms and licence notice. The creator does not replace or contradict those platform terms with a separate buyer licence in this file.
+
+## Attribution and legal identity
+
+The copyright attribution above uses the creator name supplied for this project: Albin Cleatus. Before paid publication, the creator must ensure the Agensi creator profile, payout verification and self-billed invoice details use the accurate legal identity and business/tax information required by Agensi and applicable law. If the creator's legal name differs, update this attribution and seller materials before publication.
+
+## Rights and warranties
+
+The creator should list only original material or material for which the creator has sufficient rights to distribute. Third-party dependencies, quotations, datasets, trademarks and assets must be reviewed and attributed or licensed as required.
+
+## Important
+
+This is an ownership and distribution notice, not a complete legal opinion or a substitute for advice from a qualified lawyer in the creator's jurisdiction. Agensi's current Terms of Service and applicable mandatory law take precedence for the platform relationship.
