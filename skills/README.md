@@ -19,15 +19,14 @@ Version 0.1.0 is a development preview. Marketplace submission, pricing and comm
 
 ## Development-preview packages
 
-The package builder creates one ZIP per skill. Each archive places `SKILL.md`
-at its root and includes a usage note, the development-preview licence status
-and the safe-use policy. SHA-256 checksums are generated alongside the ZIPs.
+The package builder creates one ZIP per skill and one combined three-skill pack. Each standalone archive places `SKILL.md` at its root. The combined pack contains three independently named SKILL.md files in separate folders. All packages include a README and creator copyright notice. SHA-256 checksums are generated alongside the ZIPs.
 
 Build locally from the repository root:
 
 ```bash
 python skills/scripts/validate_skills.py
 python skills/scripts/build_packages.py
+python skills/scripts/security_preflight.py --json dist/skills/*.zip
 ```
 
 The generated files are written to `dist/skills/`. GitHub Actions also builds
@@ -39,6 +38,10 @@ approved customer downloads and must not be sold or submitted to a marketplace.
 - `skills/marketplace/agensi-readiness.md` records the verified Agensi submission requirements and open gates.
 - `skills/tests/evaluation-protocol.md` defines repeatable host/model behavioural testing and release thresholds.
 - `skills/tests/test_package_builder.py` tests local ZIP path and payload checks.
-- CI runs the package-builder unit tests before building preview ZIPs.
+- `skills/scripts/security_preflight.py` performs advisory local checks mapped to Agensi's eight published scan areas.
+- `skills/tests/test_security_preflight.py` tests detection of secrets, prompt injection, network references and unexpected file types.
+- `skills/tests/host-evaluation-record.md` records the limited ChatGPT GPT-6 smoke test and clearly identifies external hosts not yet tested.
+- `skills/marketplace/legal-tax-ip-readiness.md` records the creator legal, tax, payout and IP gates.
+- CI runs the package-builder and security-preflight tests before building and scanning preview ZIPs.
 
 Static checks and unit tests do not establish agent behavioural reliability or Agensi approval. Run the host-level evaluation protocol and retain evidence before submission.
