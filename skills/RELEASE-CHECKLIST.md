@@ -14,7 +14,7 @@
 - [ ] Prompt-injection and untrusted-input scenarios tested.
 - [ ] Third-party text, code, assets, datasets, trademarks and licences reviewed.
 - [ ] Creator has sufficient rights to distribute every included item.
-- [ ] Owner-approved commercial licence included.
+- [ ] Owner-approved distribution and buyer-licence position confirmed against Agensi terms.
 - [ ] Agensi terms reviewed for IP grant, exclusivity, sublicensing, takedowns, refunds, fees and payouts.
 
 ## Packaging and reproducibility
@@ -34,7 +34,7 @@
 - [ ] Official Agensi security scan passed.
 - [ ] Agensi manual review approved the listing.
 
-## Paid publication
+## Free listing publication\n- [ ] Listing model is set to free; no price is entered.\n- [ ] Creator Mode and profile completed directly in Agensi.\n- [ ] Listing name availability confirmed in the live dashboard.\n- [ ] Official Agensi security scan passed.\n- [ ] Agensi manual review approved the listing.\n- [ ] Owner gives final publication approval.\n\n## Paid publication
 - [ ] Legal seller identity and creator verification completed directly with Agensi.
 - [ ] Payout method enabled and verified.
 - [ ] India tax/GST treatment reviewed by a qualified CA.
