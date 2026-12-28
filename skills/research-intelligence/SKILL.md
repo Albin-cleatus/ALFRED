@@ -34,3 +34,27 @@ Unless another format is requested, provide the research question and scope, exe
 
 ## Failure handling
 If sources are inaccessible, paywalled, stale or contradictory, state this. Do not infer unseen content from abstracts or snippets. If evidence is weak, provide a bounded answer rather than false certainty.
+
+## Evidence and quality controls
+
+### Evidence ledger schema
+For each material claim, record:
+- Claim ID and exact claim
+- Source title and publisher
+- Direct URL or persistent identifier
+- Publication date, event/effective date and access date separately
+- Supporting passage, table or data locator
+- Source class: primary, official secondary, independent secondary or commentary
+- Support direction: supports, contradicts or contextualises
+- Limitations, conflicts of interest and confidence rationale
+
+Do not treat search snippets, AI summaries or uninspected pages as verified evidence. Distinguish an abstract from a full paper and a press release from the underlying study.
+
+### Research completeness
+Create a source coverage checklist for each subquestion. Search deliberately for counterevidence, corrections, later amendments and superseding documents. When a claim depends on a date-sensitive policy, check the issuing authority's current page and any change log or official notice.
+
+### Reproducibility
+Record the exact query or search strategy, access date, inclusion and exclusion rules, and inaccessible sources. Never imply the search was exhaustive. When ranking options, define criteria and weights before scoring and label subjective judgements.
+
+### Structured output
+Use a claim-evidence matrix with columns: claim, support, counterevidence, source quality, date status, confidence, and unresolved issue. Every conclusion must link back to one or more evidence rows. Separate verified findings from recommendations and hypotheses.
