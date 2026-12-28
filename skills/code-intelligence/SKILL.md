@@ -65,3 +65,9 @@ Order findings by severity. Each finding must contain: title, severity, confiden
 
 ### Command execution record
 For every command, record the exact command, working directory, environment, exit code and relevant output. If execution is unavailable or unsafe, use static analysis and explicitly mark runtime behaviour unverified. Never report a test as passed based on reading its source.
+
+
+## Included reference templates
+Use the packaged references when producing repeatable deliverables:
+- `references/finding-report-template.md` for severity-ranked, reproducible findings.
+- `references/review-checklist.md` to record review coverage and test evidence.
