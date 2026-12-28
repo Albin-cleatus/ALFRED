@@ -1,12 +1,12 @@
 # Agensi listing draft — ALFRED Intelligence Skills
 
-**Status: pre-submission draft. Do not submit until the product and creator checks are complete.**
+**Status: release-candidate listing draft. Submit only after the external and owner release gates in `skills/marketplace/agensi-readiness.md` are complete.**
 
 ## Listing name
 
 ALFRED Intelligence Skills
 
-Check name availability in Agensi before submission. Agensi rejects names that conflict with existing listings or are too similar to proven listings.
+Name availability has not been confirmed. Check the signed-in Agensi creator dashboard immediately before submission.
 
 ## Summary
 
@@ -16,32 +16,32 @@ Three focused AI agent workflows for document analysis, evidence-led research an
 
 - Extracts facts, dates, figures and source locations from supplied documents.
 - Compares documents and highlights missing, conflicting or unsupported information.
-- Plans research, evaluates source quality and produces cited evidence briefs.
-- Reviews code repositories, traces behaviour and investigates reproducible bugs.
+- Evaluates research sources and produces cited evidence briefs with counterevidence.
+- Inspects software repositories, traces behaviour and investigates reproducible bugs.
 - Produces structured findings, test plans and minimal change recommendations.
 
-Each claim above must remain supported by the exact files in the submitted ZIP.
+Each function must remain supported by the exact package uploaded to Agensi.
 
 ## Who it is for
 
 - Researchers who need source-grounded summaries and evidence trails.
 - Students and professionals comparing reports, policies and technical documents.
 - Developers who need repository orientation, bug investigation and review planning.
-- Teams that want repeatable analytical workflows without a separate hosted ALFRED service.
+- Teams seeking repeatable analytical workflows without a separate hosted ALFRED service.
 
 ## Description
 
 ### The problem
 
-General-purpose agent prompts often produce inconsistent analysis, weak source traceability or overconfident conclusions. ALFRED Intelligence Skills provides three separate workflows that guide an agent through document analysis, research and codebase review.
+General-purpose agent prompts can produce inconsistent analysis, weak source traceability or overconfident conclusions. ALFRED Intelligence Skills provides three separate workflows that guide an agent through document analysis, research and codebase review.
 
 ### How it works
 
-The ZIP contains three independent SKILL.md instructions. The agent selects the relevant workflow and follows its process for scoping the task, gathering evidence, checking uncertainty and reporting limitations.
+The package contains three independent SKILL.md instructions. A compatible agent host selects the relevant workflow and follows its process for scoping the task, gathering evidence, checking uncertainty and reporting limitations.
 
 ### Frameworks and tools
 
-The skills are portable text instructions. They do not include an AI model, hosted service, API, external server or proprietary runtime. They use only capabilities already available in the buyer's agent host.
+These are portable text instructions. They do not include an AI model, hosted service, API, external server or proprietary runtime. They rely on capabilities already available in the buyer's agent host.
 
 ### Why use this instead of prompting it yourself
 
@@ -57,7 +57,7 @@ The workflows define repeatable steps, evidence handling, safety boundaries, fai
 
 ### Known limitations
 
-Results depend on the buyer's agent, model, context limits, tools and permissions. Document analysis requires the host to read the supplied files. Web research requires an authorised browsing tool. Repository review requires authorised repository access. The skills do not guarantee factual accuracy, complete security auditing, successful test execution or compatibility with every agent.
+Results depend on the buyer's agent, model, context limits, tools and permissions. Document analysis requires the host to read supplied files. Web research requires an authorised browsing tool. Repository review requires authorised repository access. The skills do not guarantee factual accuracy, complete security auditing, successful test execution or compatibility with every agent.
 
 ## Technical details
 
@@ -77,15 +77,14 @@ Document B, page 4: Applications close on 15 July 2026. Applicants must be enrol
 
 | Criterion | Document A | Document B | Finding |
 |---|---|---|---|
-| Deadline | 30 June 2026, page 2 | 15 July 2026, page 4 | Conflict. Document B gives a date 15 days later. The documents do not explain whether one supersedes the other. |
-| Enrolment | Full-time, page 2 | At least half-time, page 4 | Eligibility differs. Document B appears broader, but the documents do not define how enrolment status is measured. |
+| Deadline | 30 June 2026, page 2 | 15 July 2026, page 4 | Conflict. The extracts do not establish whether one supersedes the other. |
+| Enrolment | Full-time, page 2 | At least half-time, page 4 | Eligibility differs. The measurement method is not specified. |
 | Proof of enrolment | Required, page 2 | Required, page 4 | Common requirement. |
 | Signed application form | Required, page 2 | Required, page 4 | Common requirement. |
 | Fee receipt | Not stated, page 2 | Required, page 4 | Additional requirement in Document B. |
 
 **Important limitation**
 
-Neither extract states which document is authoritative, whether the later date is an amendment, or whether the fee receipt applies to every applicant. Those points remain unresolved. Confirm the governing policy with the issuing organisation before relying on either deadline.
+Neither extract establishes which document is authoritative, whether the later date is an amendment, or whether the fee receipt applies to every applicant. Confirm the governing policy with the issuing organisation before relying on either deadline.
 
-This example is synthetic and demonstrates the intended output format. It is not a real policy determination.
-
+This synthetic example demonstrates the intended output format. It is not a real policy determination.
