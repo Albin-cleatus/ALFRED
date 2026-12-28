@@ -5,8 +5,33 @@
   "licence": "Proprietary commercial licence; draft pending owner and legal review",
   "core_included": false,
   "packages": [
-    {"id":"alfred-document-intelligence","path":"document-intelligence/SKILL.md","standalone":true,"requires":["Compatible agent host","Authorised access to user-provided documents"]},
-    {"id":"alfred-research-intelligence","path":"research-intelligence/SKILL.md","standalone":true,"requires":["Compatible agent host","Authorised browsing or research tools for web research"]},
-    {"id":"alfred-code-intelligence","path":"code-intelligence/SKILL.md","standalone":true,"requires":["Compatible agent host","Authorised repository access for codebase inspection"]}
-  ]
+    {
+      "id": "alfred-document-intelligence",
+      "path": "document-intelligence/SKILL.md",
+      "standalone": true,
+      "requires": [
+        "Compatible agent host",
+        "Authorised access to user-provided documents"
+      ]
+    },
+    {
+      "id": "alfred-research-intelligence",
+      "path": "research-intelligence/SKILL.md",
+      "standalone": true,
+      "requires": [
+        "Compatible agent host",
+        "Authorised browsing or research tools for web research"
+      ]
+    },
+    {
+      "id": "alfred-code-intelligence",
+      "path": "code-intelligence/SKILL.md",
+      "standalone": true,
+      "requires": [
+        "Compatible agent host",
+        "Authorised repository access for codebase inspection"
+      ]
+    }
+  ],
+  "pack_id": "alfred-intelligence-skills"
 }
