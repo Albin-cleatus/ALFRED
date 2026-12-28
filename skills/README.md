@@ -14,7 +14,7 @@ Each skill is independently named and described in its YAML frontmatter. The com
 
 ALFRED Core is separate and is not included, licensed or transferred by these packages. The packages contain text instructions and Markdown references only. They do not contain an AI model, hosted service, API, credentials, private runtime assets or bundled third-party dependencies.
 
-## Version and release status
+## Marketplace launch decision\n\nThe owner has selected a free initial Agensi listing under the name **ALFRED Intelligence Skills**. No price is authorised for this launch. USD 5 is recorded only as a possible future paid price, subject to separate approval. Intended host evaluation targets are Claude Code, Codex CLI, Cursor and other SKILL.md-compatible hosts; compatibility must not be claimed until verified on each host.\n\n## Version and release status
 
 Current version: **0.2.0-rc.1**.
 
