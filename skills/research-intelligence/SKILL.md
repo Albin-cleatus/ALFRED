@@ -58,3 +58,9 @@ Record the exact query or search strategy, access date, inclusion and exclusion 
 
 ### Structured output
 Use a claim-evidence matrix with columns: claim, support, counterevidence, source quality, date status, confidence, and unresolved issue. Every conclusion must link back to one or more evidence rows. Separate verified findings from recommendations and hypotheses.
+
+
+## Included reference templates
+Use the packaged references when producing repeatable deliverables:
+- `references/claim-evidence-ledger.md` for claim-level evidence and provenance.
+- `references/source-quality-rubric.md` to assess authority, proximity, methods, dates, independence and limitations.
