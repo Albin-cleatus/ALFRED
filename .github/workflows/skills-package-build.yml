@@ -22,6 +22,8 @@ jobs:
           python-version: "3.12"
       - name: Validate skills
         run: python skills/scripts/validate_skills.py
+      - name: Run package-builder unit tests
+        run: python -m unittest discover -s skills/tests -p 'test_*.py'
       - name: Build and verify preview packages
         run: python skills/scripts/build_packages.py
       - name: Upload development-preview artefacts
