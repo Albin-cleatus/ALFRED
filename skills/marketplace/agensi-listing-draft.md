@@ -1,12 +1,12 @@
 # Agensi listing draft — ALFRED Intelligence Skills
 
-**Status: release-candidate listing draft. Submit only after the external and owner release gates in `skills/marketplace/agensi-readiness.md` are complete.**
+**Status: release-candidate listing draft. Owner-selected launch model: free. Submit only after the external and owner release gates in `skills/marketplace/agensi-readiness.md` are complete.**
 
 ## Listing name
 
 ALFRED Intelligence Skills
 
-Name availability has not been confirmed. Check the signed-in Agensi creator dashboard immediately before submission.
+Name availability has not been confirmed. Check the signed-in Agensi creator dashboard immediately before submission.\n\n## Listing model\n\nFree listing. No buyer price will be set for this launch. The owner has reserved USD 5 as a possible future paid price, but that price is not authorised for this release and must not be entered or published.
 
 ## Summary
 
