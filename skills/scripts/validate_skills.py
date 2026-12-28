@@ -17,29 +17,31 @@ for folder, expected_name in EXPECTED.items():
         errors.append(f"Missing {path.relative_to(ROOT)}")
         continue
     content = path.read_text(encoding="utf-8")
-    if not content.startswith("---\\n"):
+    if not content.startswith("---\n"):
         errors.append(f"{folder}: missing YAML front matter")
         continue
-    match = re.match(r"^---\\n(.*?)\\n---\\n", content, re.S)
+    match = re.match(r"^---\n(.*?)\n---\n", content, re.S)
     if not match:
         errors.append(f"{folder}: malformed front matter")
         continue
     metadata = match.group(1)
-    name = re.search(r"^name:\\s*([a-z0-9-]+)\\s*$", metadata, re.M)
-    description = re.search(r"^description:\\s*(.+)$", metadata, re.M)
+    name = re.search(r"^name:\s*([a-z0-9-]+)\s*$", metadata, re.M)
+    description = re.search(r"^description:\s*(.+)$", metadata, re.M)
     if not name or name.group(1) != expected_name:
         errors.append(f"{folder}: expected name {expected_name}")
     if not description or len(description.group(1).strip()) < 40:
         errors.append(f"{folder}: description missing or too short")
     if len(content) < 1500:
         errors.append(f"{folder}: skill instructions appear incomplete")
-    for heading in ("## Operating procedure", "## Safety and privacy", "## Failure rules"):
-        if heading not in content and heading not in ("## Safety and privacy",):
-            # Code and research skills use a slightly different safety heading.
-            if heading == "## Failure rules" and "## Failure handling" in content:
-                continue
-            errors.append(f"{folder}: missing section {heading}")
+    required_any = [
+        ("workflow", ("## Workflow", "## Operating procedure")),
+        ("safety", ("## Safety and trust", "## Safety and privacy")),
+        ("failure handling", ("## Failure handling", "## Failure rules")),
+    ]
+    for label, alternatives in required_any:
+        if not any(section in content for section in alternatives):
+            errors.append(f"{folder}: missing {label} section")
 if errors:
-    print("\\n".join("ERROR: " + e for e in errors))
+    print("\n".join("ERROR: " + e for e in errors))
     sys.exit(1)
 print("ALFRED Skills metadata and structure checks passed.")
