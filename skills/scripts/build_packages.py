@@ -1,47 +1,29 @@
 #!/usr/bin/env python3
-"""Build reproducible ALFRED Skills development-preview ZIP packages."""
+"""Build Agensi-compatible ALFRED Skills preview ZIPs and checksums."""
 from __future__ import annotations
 
 import hashlib
 import json
 import sys
 import zipfile
-from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 DIST = REPO / "dist" / "skills"
 MANIFEST = ROOT / "package-manifest.json"
-COMMON = [
-    ROOT / "SECURITY.md",
-]
-README_TEXT = """# ALFRED Skills development preview
+COPYRIGHT = ROOT / "COMMERCIAL-LICENCE.md"
+README = """# ALFRED Intelligence Skills
 
-This archive contains one standalone ALFRED skill instruction set.
+This ZIP contains portable SKILL.md instructions. Each skill is independently
+named and described in its YAML frontmatter. Use with an agent host that
+supports the SKILL.md format.
 
-Status: development preview 0.1.0. Not approved for resale or public distribution.
-ALFRED Core is not included.
+The skills do not include ALFRED Core, a model, a hosted service, credentials,
+private runtime assets or bundled third-party dependencies.
 
-Extract this archive and provide the SKILL.md file to a compatible agent host
-that supports portable skill instructions. Host-specific installation steps,
-tool availability and permissions remain the responsibility of the operator.
-
-See LICENSE-STATUS.txt before use. This preview does not grant commercial
-redistribution rights or replace marketplace terms.
-"""
-
-LICENCE_STATUS = """ALFRED Skills 0.1.0 development preview
-
-This package is supplied for owner-controlled evaluation and testing only.
-The proposed commercial licence remains a draft and has not been approved.
-No right to resell, redistribute, sublicense or publicly publish this package
-is granted by this development preview.
-
-ALFRED Core, its source code, runtime, configuration, credentials and model
-assets are excluded.
-
-Do not upload this preview to a marketplace or offer it for sale.
+See COPYRIGHT-NOTICE.md for creator attribution and the relationship with
+Agensi's platform terms. Host tools, permissions and model capabilities vary.
 """
 
 def sha256(path: Path) -> str:
@@ -51,45 +33,89 @@ def sha256(path: Path) -> str:
             digest.update(chunk)
     return digest.hexdigest()
 
+def safe_member(name: str) -> bool:
+    path = PurePosixPath(name)
+    if path.is_absolute() or ".." in path.parts or not path.parts:
+        return False
+    forbidden = set('"' + "'" + ';|<>*?$')
+    return all(part and not part.startswith("-") and not any(c in forbidden or ord(c) < 32 for c in part) for part in path.parts)
+
+def add_text(archive: zipfile.ZipFile, arcname: str, source: Path) -> None:
+    if not safe_member(arcname):
+        raise SystemExit(f"Unsafe package path: {arcname}")
+    archive.write(source, arcname)
+
+def verify_package(path: Path, expected_skills: int) -> None:
+    if path.stat().st_size > 50 * 1024 * 1024:
+        raise SystemExit(f"Package exceeds Agensi 50 MB limit: {path.name}")
+    with zipfile.ZipFile(path) as archive:
+        infos = archive.infolist()
+        names = [item.filename for item in infos]
+        if len(infos) > 1000:
+            raise SystemExit(f"Package exceeds Agensi 1,000-file limit: {path.name}")
+        if len(names) != len(set(names)):
+            raise SystemExit(f"Duplicate ZIP members: {path.name}")
+        if sum(name.endswith("SKILL.md") for name in names) != expected_skills:
+            raise SystemExit(f"Unexpected SKILL.md count in {path.name}")
+        for item in infos:
+            if not safe_member(item.filename):
+                raise SystemExit(f"Unsafe ZIP member {item.filename!r}")
+            mode = item.external_attr >> 16
+            if (mode & 0o170000) == 0o120000:
+                raise SystemExit(f"Symlink not permitted: {item.filename}")
+            if not item.is_dir() and not item.filename.endswith(".md"):
+                raise SystemExit(f"Non-text payload not permitted: {item.filename}")
+        bad = archive.testzip()
+        if bad:
+            raise SystemExit(f"Corrupt ZIP member {bad}: {path.name}")
+
 def main() -> int:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     if manifest.get("core_included") is not False:
         raise SystemExit("Refusing to package: core_included must be false")
+    if not COPYRIGHT.is_file():
+        raise SystemExit("Missing creator ownership notice")
+    packages = manifest.get("packages", [])
+    if not packages or len(packages) > 50:
+        raise SystemExit("Manifest must contain 1 to 50 skills")
     release = manifest["release"]
     DIST.mkdir(parents=True, exist_ok=True)
     outputs: list[Path] = []
+    skill_sources: list[tuple[str, Path]] = []
 
-    for item in manifest["packages"]:
+    for item in packages:
         skill_path = (ROOT / item["path"]).resolve()
         if not skill_path.is_file() or ROOT.resolve() not in skill_path.parents:
             raise SystemExit(f"Invalid or missing skill path: {item['path']}")
-        skill_text = skill_path.read_text(encoding="utf-8")
-        if not skill_text.startswith("---\n"):
-            raise SystemExit(f"Missing skill front matter: {skill_path}")
+        text = skill_path.read_text(encoding="utf-8")
+        if not text.startswith("---\n") or "\nname:" not in text or "\ndescription:" not in text:
+            raise SystemExit(f"Missing required SKILL.md frontmatter: {skill_path}")
         package_id = item["id"]
         output = DIST / f"{package_id}-{release}-preview.zip"
         with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-            archive.writestr("SKILL.md", skill_text)
-            archive.writestr("README.md", README_TEXT)
-            archive.writestr("LICENSE-STATUS.txt", LICENCE_STATUS)
-            for common in COMMON:
-                if common.is_file():
-                    archive.write(common, f"references/{common.name}")
-        with zipfile.ZipFile(output) as archive:
-            names = archive.namelist()
-            if names.count("SKILL.md") != 1 or "LICENSE-STATUS.txt" not in names:
-                raise SystemExit(f"Package integrity check failed: {output.name}")
-            if any(name.startswith(("/", "../")) or "/../" in name for name in names):
-                raise SystemExit(f"Unsafe archive path in {output.name}")
+            archive.writestr("SKILL.md", text)
+            archive.writestr("README.md", README)
+            archive.writestr("COPYRIGHT-NOTICE.md", COPYRIGHT.read_text(encoding="utf-8"))
+        verify_package(output, 1)
         outputs.append(output)
+        skill_sources.append((f"{item['id']}/SKILL.md", skill_path))
+
+    pack_id = manifest.get("pack_id", "alfred-intelligence-skills")
+    pack = DIST / f"{pack_id}-{release}-preview.zip"
+    with zipfile.ZipFile(pack, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        archive.writestr("README.md", README)
+        archive.writestr("COPYRIGHT-NOTICE.md", COPYRIGHT.read_text(encoding="utf-8"))
+        for arcname, source in skill_sources:
+            add_text(archive, arcname, source)
+    verify_package(pack, len(skill_sources))
+    outputs.append(pack)
 
     sums = DIST / "SHA256SUMS.txt"
     sums.write_text("".join(f"{sha256(path)}  {path.name}\n" for path in outputs), encoding="utf-8")
-    print(f"Built {len(outputs)} development-preview packages in {DIST}")
+    print(f"Built {len(outputs) - 1} standalone previews and one Agensi skill-pack preview.")
     for path in outputs:
         print(f"{path.name}  {path.stat().st_size} bytes  sha256={sha256(path)}")
-    print(f"Checksum file: {sums.name}")
-    print("These are evaluation artefacts, not approved commercial releases.")
+    print("Preview packages only. Official Agensi scan and manual review are still required.")
     return 0
 
 if __name__ == "__main__":
