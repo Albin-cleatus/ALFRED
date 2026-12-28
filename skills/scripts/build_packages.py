@@ -37,8 +37,8 @@ def safe_member(name: str) -> bool:
     path = PurePosixPath(name)
     if path.is_absolute() or ".." in path.parts or not path.parts:
         return False
-    forbidden = set('"' + "'" + ';|<>*?$')
-    return all(part and not part.startswith("-") and not any(c in forbidden or ord(c) < 32 for c in part) for part in path.parts)
+    allowed = set('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ._-')
+    return all(part and not part.startswith('-') and all(char in allowed for char in part) for part in path.parts)
 
 def add_text(archive: zipfile.ZipFile, arcname: str, source: Path) -> None:
     if not safe_member(arcname):
