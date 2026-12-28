@@ -26,6 +26,8 @@ jobs:
         run: python -m unittest discover -s skills/tests -p 'test_*.py'
       - name: Build and verify preview packages
         run: python skills/scripts/build_packages.py
+      - name: Run local eight-point security preflight
+        run: python skills/scripts/security_preflight.py --json dist/skills/*.zip
       - name: Upload development-preview artefacts
         uses: actions/upload-artifact@v4
         with:
