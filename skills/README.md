@@ -33,3 +33,12 @@ python skills/scripts/build_packages.py
 The generated files are written to `dist/skills/`. GitHub Actions also builds
 and uploads them as short-lived workflow artefacts for review. These are not
 approved customer downloads and must not be sold or submitted to a marketplace.
+
+## Evaluation and marketplace readiness
+
+- `skills/marketplace/agensi-readiness.md` records the verified Agensi submission requirements and open gates.
+- `skills/tests/evaluation-protocol.md` defines repeatable host/model behavioural testing and release thresholds.
+- `skills/tests/test_package_builder.py` tests local ZIP path and payload checks.
+- CI runs the package-builder unit tests before building preview ZIPs.
+
+Static checks and unit tests do not establish agent behavioural reliability or Agensi approval. Run the host-level evaluation protocol and retain evidence before submission.
