@@ -25,3 +25,14 @@
 - [ ] Price, tax and payout settings confirmed by owner.
 - [ ] Owner explicitly approves submission.
 - [ ] No publication or merge without owner approval.
+
+
+## Agensi-specific release gates
+- [ ] Combined skill-pack ZIP has three valid SKILL.md files, each with unique name and description.
+- [ ] ZIP is below 50 MB and 1,000 files; contains no binaries, symlinks, dependencies, caches or unsafe paths.
+- [ ] Listing includes 3 to 6 accurate verb-led functions and all required form fields.
+- [ ] Listing contains no prohibited off-platform links or alternative purchase paths.
+- [ ] Creator attribution and legal seller identity are accurate and consistent.
+- [ ] Agensi creator payout identity check is complete before paid publication.
+- [ ] Local preflight and behavioural evaluation evidence are retained.
+- [ ] Official Agensi security scan and manual review have passed.
