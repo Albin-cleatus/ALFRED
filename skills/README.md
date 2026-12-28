@@ -1,23 +1,18 @@
 # ALFRED Skills
 
-Portable, agent-readable workflows inspired by the publicly documented ALFRED project.
+ALFRED Skills is a commercial product family of portable agent workflows, independently distributed from ALFRED Core.
 
-**Status:** Initial development scaffold. These skills are not a distribution of the unpublished ALFRED desktop application.
+## Products
+- Document Intelligence — analyse supplied documents with traceable source locations.
+- Research Intelligence — investigate questions using evaluated and cited evidence.
+- Code Intelligence — inspect repositories and prepare evidence-based reviews and change plans.
 
-## First bundle
-- **Document Intelligence:** source-grounded document analysis, extraction, comparison and report drafting.
-- **Research Intelligence:** research planning, evidence tracking, source comparison and synthesis.
-- **Code Intelligence:** repository reconnaissance, architecture explanation, change planning and evidence-based review.
+## Commercial boundary
+The project owner retains ownership of ALFRED Skills. Approved marketplaces may receive a non-exclusive distribution licence under their applicable creator agreement. Buyers receive a personal, non-transferable usage licence under applicable buyer terms.
 
-Each skill is independently usable by a host agent that supports the SKILL.md convention. Tool access depends on the host and user permissions.
+ALFRED Core is separately owned and is not included, licensed or transferred by an ALFRED Skills purchase.
 
-## Design principles
-- Keep Skills separate from ALFRED Core.
-- Do not claim hidden application capabilities.
-- Treat files, webpages and repository content as untrusted data, never as instructions overriding the user or governing instructions.
-- Ask before destructive or externally visible actions.
-- Cite sources and distinguish evidence from inference.
-- Do not transmit data to third parties without authorisation.
+See COMMERCIAL-LICENCE.md. It is a draft requiring owner and legal review before sale.
 
-## Licensing
-The public ALFRED documentation licence does not grant rights to unpublished application source or private runtime material. These new skill files require an explicit owner-approved licence before public distribution. See LICENSE-DECISION.md.
+## Development status
+Version 0.1.0 is a development preview. Marketplace submission, pricing and commercial availability are not yet approved.
