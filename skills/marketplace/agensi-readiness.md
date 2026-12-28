@@ -1,0 +1,79 @@
+# Agensi readiness and compliance matrix
+
+Research checked: 28 December 2026. Recheck the live documentation and Terms immediately before submission because platform rules can change.
+
+## Verified Agensi requirements
+
+| Requirement | Current published rule | ALFRED action |
+|---|---|---|
+| Upload format | One ZIP containing one or more SKILL.md files | Combined skill-pack ZIP built and inspected |
+| Frontmatter | Each SKILL.md needs valid YAML frontmatter with name and description | Three unique skill names and descriptions validated |
+| Listing content | New listings must state 3 to 6 real functions, each beginning with a verb | Listing draft contains five verb-led functions |
+| Listing fields | Name, summary, description; see-it-in-action example recommended; compatibility note | Draft prepared; dashboard character limits still need checking |
+| ZIP size | Website upload up to 50 MB; package up to 1,000 files | Builder enforces size and file-count limits |
+| Pack size | Up to 50 skills in a pack | Three skills are within limit |
+| File types | Text files are delivered; executables and suspicious binary files can fail review | Customer packages contain Markdown only |
+| Dependencies | No node_modules, site-packages or Python virtual environments | No customer runtime dependencies are packaged |
+| Links and paths | No symlinks or paths outside package; restricted filenames | Builder and preflight reject unsafe paths and symlinks |
+| Security scan | Eight checks: structure, file types, dangerous commands, secrets, environment access, network access, obfuscation and prompt injection | Local heuristic preflight passes; official Agensi scan remains outstanding |
+| Manual review | Every new listing is manually reviewed after scanning | Not yet submitted |
+| Rights | Creator warrants original authorship or sufficient distribution rights | Provenance and third-party rights review still required |
+| Creator ownership | Creator retains full ownership; Agensi receives a non-exclusive worldwide platform licence | Creator notice reflects the published platform licence; legal review still required |
+| Buyer rights | Agensi buyer licence is permanent, personal and non-transferable; copying, saving, exporting, redistribution and resale are prohibited | Listing copy does not add a conflicting buyer licence |
+| Payout | Paid listings require enabled payout method; Stripe Connect in specified regions, Zoneless USDC elsewhere | Creator onboarding and payout verification not performed |
+| Revenue | Creator 70% and Agensi 30% of net sale price excluding VAT or sales tax | No earnings claims made |
+| Refunds | Creator share may be reversed for qualifying refunds, chargebacks or fraud | Owner must account for refund exposure |
+| Off-platform promotion | Listing text cannot link buyers to external sites or alternative versions | Listing draft contains no external purchase path |
+| Name collision | Names must be distinct from existing listings | Dashboard availability check not performed |
+
+## Owner decisions recorded on 28 December 2026\n\n- Listing name: ALFRED Intelligence Skills.\n- Launch model: free. No buyer price is to be set for this release.\n- Future paid-price note: USD 5 is a possible later price only; it is not authorised for this free launch.\n- Intended host evaluation targets: Claude Code, Codex CLI, Cursor and other compatible hosts. This is a target list, not a verified compatibility claim.\n- Creator ownership confirmation: the owner has confirmed that they own the submitted ALFRED Skills work and have authority to prepare the submission. This self-attestation does not replace provenance checks or third-party rights review.\n- Submission preparation authority: granted. This does not authorise acceptance of legal terms, identity verification, or public publication.\n\n## 0.2.0-rc.1 repository verification
+
+Completed on 28 December 2026:
+
+- GitHub Actions documentation checks passed.
+- Skill metadata and package-builder test workflows passed.
+- Release-candidate package build completed and uploaded as workflow artifact 18025998756.
+- All four generated ZIPs were inspected. The combined pack contains three uniquely named SKILL.md files; each standalone archive contains one root SKILL.md.
+- Local eight-point heuristic preflight returned PASS for all four ZIPs with no findings.
+- SHA-256 values in the package manifest were independently recomputed and matched.
+- The package builder uses normalised ZIP timestamps and ordering for reproducible output.
+
+This verification is repository-level evidence only. It does not certify agent behaviour, rights ownership, creator identity, tax treatment or Agensi acceptance.
+
+## Free launch and creator onboarding\n\nAgensi's creator FAQ states that a payout method is not required for a free listing. Creator account setup, Creator Mode/profile completion, listing-name availability, the official security scan and manual review remain necessary. Confirm current requirements in the live dashboard. Paid payout onboarding and India tax/GST review are deferred until a paid listing is proposed.\n\n## Current creator location and payout path
+
+Agensi's current payout documentation lists Stripe Connect for the EEA, UK, Switzerland, Gibraltar, US and Canada, and Zoneless for other countries. India therefore appears to use the Zoneless route under the current documentation. This is not proof that an individual account will pass Zoneless verification. Complete official onboarding and confirm eligibility before setting a paid listing live.
+
+USDC payouts use the Solana network. Wallet transfers are irreversible. The creator must verify wallet compatibility, identity checks, tax reporting obligations and local legal requirements before enabling this route.
+
+## Product-specific controls
+
+- ALFRED Core is excluded from every package.
+- No private runtime, credentials, model weights, personal data, logs or unrelated repository assets are included.
+- No external download, clone-and-run, remote installer or hosted server dependency is required.
+- No scripts or binaries are included in customer ZIPs.
+- Skills must clearly state when host tools are unavailable.
+- A skill must not claim that an action, source inspection or test occurred unless the host confirms it.
+- Local preflight checks are advisory. Only Agensi can provide the official scan score and manual approval.
+
+## Open gates before a free submission\n\n1. Complete Agensi Creator Mode and profile onboarding directly in the dashboard.\n2. Check that ALFRED Intelligence Skills is available and sufficiently distinct in the live listing-name checker.\n3. Complete repeatable host evaluations on Claude Code, Codex CLI and Cursor, recording versions and results. Other compatible hosts must be evaluated before being claimed as tested.\n4. Complete provenance and third-party intellectual-property review, including brand/trademark clearance.\n5. Confirm the exact final ZIP and listing copy; then submit the package for Agensi's official security scan and manual review.\n6. Review the live platform terms before accepting them.\n7. Obtain the owner's final approval before public publication.\n\n## Open gates before a paid submission
+
+1. Confirm the creator's legal seller identity and complete Creator Mode/profile onboarding.
+2. Complete payout identity verification and confirm the method is enabled for the creator's account.
+3. Check listing-name uniqueness in the signed-in Agensi dashboard.
+4. Test all three skills on the intended agent hosts and model versions, with at least two recorded runs per case and host.
+5. Review third-party intellectual property and ensure the creator has sufficient rights to distribute every included item.
+6. Confirm current Agensi Terms, refund exposure, revenue split and self-billing details.
+7. Obtain qualified legal and India tax/GST review where needed.
+8. Submit the exact release candidate for Agensi's official security scan and manual review.
+9. Obtain the owner's explicit approval before paid publication, pricing or final release.
+
+## Primary sources
+
+- Agensi Terms of Service: https://www.agensi.io/terms
+- Creator quickstart: https://www.agensi.io/docs/creator-quickstart
+- Package your skill: https://www.agensi.io/docs/packaging
+- Submit on the website: https://www.agensi.io/docs/submit-on-the-website
+- Security and Trust & Safety: https://www.agensi.io/docs/security
+- Earnings and payouts: https://www.agensi.io/docs/earnings-and-payouts
+- Creator FAQ: https://www.agensi.io/docs/creator-faq

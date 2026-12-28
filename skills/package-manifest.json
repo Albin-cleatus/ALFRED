@@ -1,0 +1,39 @@
+{
+  "product": "ALFRED Intelligence Skills",
+  "release": "0.2.0-rc.1",
+  "status": "release-candidate",
+  "listing_model": "free",
+  "future_paid_price_usd": 5,
+  "licence": "Free Agensi listing; creator retains intellectual property subject to the Agensi platform distribution terms and buyer licence",
+  "core_included": false,
+  "packages": [
+    {
+      "id": "alfred-document-intelligence",
+      "path": "document-intelligence/SKILL.md",
+      "standalone": true,
+      "requires": [
+        "Compatible agent host with SKILL.md support",
+        "Authorised access to user-provided documents"
+      ]
+    },
+    {
+      "id": "alfred-research-intelligence",
+      "path": "research-intelligence/SKILL.md",
+      "standalone": true,
+      "requires": [
+        "Compatible agent host with SKILL.md support",
+        "Authorised browsing or research tools for web research"
+      ]
+    },
+    {
+      "id": "alfred-code-intelligence",
+      "path": "code-intelligence/SKILL.md",
+      "standalone": true,
+      "requires": [
+        "Compatible agent host with SKILL.md support",
+        "Authorised repository access for codebase inspection"
+      ]
+    }
+  ],
+  "pack_id": "alfred-intelligence-skills"
+}
