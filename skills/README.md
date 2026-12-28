@@ -1,47 +1,44 @@
 # ALFRED Skills
 
-ALFRED Skills is a commercial product family of portable agent workflows, independently distributed from ALFRED Core.
+ALFRED Skills is a product family of portable agent workflows, developed and distributed separately from ALFRED Core.
 
-## Products
-- Document Intelligence — analyse supplied documents with traceable source locations.
-- Research Intelligence — investigate questions using evaluated and cited evidence.
-- Code Intelligence — inspect repositories and prepare evidence-based reviews and change plans.
+## Included skills
 
-## Commercial boundary
-The project owner retains ownership of ALFRED Skills. Approved marketplaces may receive a non-exclusive distribution licence under their applicable creator agreement. Buyers receive a personal, non-transferable usage licence under applicable buyer terms.
+- **Document Intelligence** analyses supplied documents and records traceable source locations.
+- **Research Intelligence** investigates questions using evaluated sources, counterevidence and citations.
+- **Code Intelligence** inspects repositories and prepares evidence-based reviews and change plans.
 
-ALFRED Core is separately owned and is not included, licensed or transferred by an ALFRED Skills purchase.
+Each skill is independently named and described in its YAML frontmatter. The combined pack contains all three skills. Standalone packages are also built for separate distribution.
 
-See COMMERCIAL-LICENCE.md. It is a draft requiring owner and legal review before sale.
+## Product boundary
 
-## Development status
-Version 0.1.0 is a development preview. Marketplace submission, pricing and commercial availability are not yet approved.
+ALFRED Core is separate and is not included, licensed or transferred by these packages. The packages contain text instructions and Markdown references only. They do not contain an AI model, hosted service, API, credentials, private runtime assets or bundled third-party dependencies.
 
-## Development-preview packages
+## Version and release status
 
-The package builder creates one ZIP per skill and one combined three-skill pack. Each standalone archive places `SKILL.md` at its root and includes its Markdown reference templates. The combined pack contains three independently named SKILL.md files in separate folders with their references. All packages include a README and creator copyright notice. SHA-256 checksums are generated alongside the ZIPs.
+Current version: **0.2.0-rc.1**.
 
-Build locally from the repository root:
+This is a release candidate prepared for validation and marketplace review. It is not an Agensi-approved listing, a public production release or a guarantee of compatibility with every agent host. Do not advertise marketplace approval or accept payment until the external review, creator verification, legal and tax checks, and owner release decision are complete.
+
+## Build and verify
+
+Run from the repository root:
 
 ```bash
 python skills/scripts/validate_skills.py
+python -m unittest discover -s skills/tests -p 'test_*.py'
 python skills/scripts/build_packages.py
 python skills/scripts/security_preflight.py --json dist/skills/*.zip
 ```
 
-The generated files are written to `dist/skills/`. GitHub Actions also builds
-and uploads them as short-lived workflow artefacts for review. These are not
-approved customer downloads and must not be sold or submitted to a marketplace.
+The builder writes standalone packages, a combined three-skill pack and SHA-256 checksums to `dist/skills/`. ZIP timestamps and file ordering are normalised to support repeatable builds from identical source content.
 
-## Evaluation and marketplace readiness
+## Evaluation and external approval
 
-- `skills/marketplace/agensi-readiness.md` records the verified Agensi submission requirements and open gates.
-- `skills/tests/evaluation-protocol.md` defines repeatable host/model behavioural testing and release thresholds.
-- `skills/tests/test_package_builder.py` tests local ZIP path and payload checks.
-- `skills/scripts/security_preflight.py` performs advisory local checks mapped to Agensi's eight published scan areas.
-- `skills/tests/test_security_preflight.py` tests detection of secrets, prompt injection, network references and unexpected file types.
-- `skills/tests/host-evaluation-record.md` records the limited ChatGPT GPT-6 smoke test and clearly identifies external hosts not yet tested.
-- `skills/marketplace/legal-tax-ip-readiness.md` records the creator legal, tax, payout and IP gates.
-- CI runs the package-builder and security-preflight tests before building and scanning preview ZIPs.
+- `skills/tests/evaluation-protocol.md` defines repeatable host/model behavioural testing.
+- `skills/tests/host-evaluation-record.md` records the limited ChatGPT GPT-6 smoke test and identifies external hosts not yet tested.
+- `skills/marketplace/agensi-readiness.md` records published Agensi requirements and outstanding gates.
+- `skills/marketplace/legal-tax-ip-readiness.md` records legal, intellectual-property, payout and India tax questions.
+- `skills/scripts/security_preflight.py` is an advisory local scanner. It is not Agensi's official security scan.
 
-Static checks and unit tests do not establish agent behavioural reliability or Agensi approval. Run the host-level evaluation protocol and retain evidence before submission.
+A successful local build is not marketplace approval. Agensi's official scan and manual review, creator onboarding and the owner's final decision remain separate requirements.
