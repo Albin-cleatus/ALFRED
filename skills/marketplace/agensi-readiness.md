@@ -6,53 +6,67 @@ Research checked: 28 December 2026. Recheck the live documentation and Terms imm
 
 | Requirement | Current published rule | ALFRED action |
 |---|---|---|
-| Upload format | One ZIP containing one or more SKILL.md files | Build a combined skill-pack ZIP and validate its contents |
-| Frontmatter | Each SKILL.md needs valid YAML frontmatter with name and description | Validate YAML and unique names for all three skills |
+| Upload format | One ZIP containing one or more SKILL.md files | Combined skill-pack ZIP built and inspected |
+| Frontmatter | Each SKILL.md needs valid YAML frontmatter with name and description | Three unique skill names and descriptions validated |
 | Listing content | New listings must state 3 to 6 real functions, each beginning with a verb | Listing draft contains five verb-led functions |
-| Listing fields | Name, summary, description; see- it-in-action example recommended; compatibility note | Prepare field-by-field draft and verify character limits in dashboard |
-| ZIP size | Website upload up to 50 MB; package up to 1,000 files | Enforce size and file-count limits locally |
+| Listing fields | Name, summary, description; see-it-in-action example recommended; compatibility note | Draft prepared; dashboard character limits still need checking |
+| ZIP size | Website upload up to 50 MB; package up to 1,000 files | Builder enforces size and file-count limits |
 | Pack size | Up to 50 skills in a pack | Three skills are within limit |
-| File types | Text files are delivered; executables and suspicious binary files can fail review | Keep this product text-only |
-| Dependencies | No node_modules, site-packages or Python virtual environments | Do not package development environment |
-| Links and paths | No symlinks or paths outside package; restricted filenames | Reject symlinks and unsafe names |
-| Security scan | Eight checks: structure, file types, dangerous commands, secrets, environment harvesting, network access, obfuscation and prompt injection | Add local preflight checks; Agensi's scan remains authoritative |
-| Manual review | Every new listing is manually reviewed after scanning | Do not describe local checks as approval |
-| Rights | Creator warrants original authorship or sufficient distribution rights | Maintain provenance and third-party rights review |
-| Creator ownership | Creator retains full ownership; Agensi receives a non-exclusive worldwide platform licence | Creator notice names Albin Cleatus and reflects platform licence |
-| Buyer rights | Agensi buyer licence is permanent, personal and non-transferable; copying, saving, exporting, redistribution and resale are prohibited | Do not add conflicting buyer licence terms |
-| Payout | Paid listings require enabled payout method; Stripe Connect in specified regions, Zoneless USDC elsewhere | Confirm identity verification and payout eligibility in Creator Studio |
-| Revenue | Creator 70% and Agensi 30% of net sale price excluding VAT or sales tax | Do not use gross-price revenue claims |
-| Refunds | Creator share may be reversed for qualifying refunds, chargebacks or fraud | Include refund reserve in financial planning |
-| Off-platform promotion | Listing text cannot link buyers to external sites or alternative versions | Keep listing copy free of external links |
-| Name collision | Names must be distinct from existing listings | Check the live marketplace before submission |
+| File types | Text files are delivered; executables and suspicious binary files can fail review | Customer packages contain Markdown only |
+| Dependencies | No node_modules, site-packages or Python virtual environments | No customer runtime dependencies are packaged |
+| Links and paths | No symlinks or paths outside package; restricted filenames | Builder and preflight reject unsafe paths and symlinks |
+| Security scan | Eight checks: structure, file types, dangerous commands, secrets, environment access, network access, obfuscation and prompt injection | Local heuristic preflight passes; official Agensi scan remains outstanding |
+| Manual review | Every new listing is manually reviewed after scanning | Not yet submitted |
+| Rights | Creator warrants original authorship or sufficient distribution rights | Provenance and third-party rights review still required |
+| Creator ownership | Creator retains full ownership; Agensi receives a non-exclusive worldwide platform licence | Creator notice reflects the published platform licence; legal review still required |
+| Buyer rights | Agensi buyer licence is permanent, personal and non-transferable; copying, saving, exporting, redistribution and resale are prohibited | Listing copy does not add a conflicting buyer licence |
+| Payout | Paid listings require enabled payout method; Stripe Connect in specified regions, Zoneless USDC elsewhere | Creator onboarding and payout verification not performed |
+| Revenue | Creator 70% and Agensi 30% of net sale price excluding VAT or sales tax | No earnings claims made |
+| Refunds | Creator share may be reversed for qualifying refunds, chargebacks or fraud | Owner must account for refund exposure |
+| Off-platform promotion | Listing text cannot link buyers to external sites or alternative versions | Listing draft contains no external purchase path |
+| Name collision | Names must be distinct from existing listings | Dashboard availability check not performed |
+
+## 0.2.0-rc.1 repository verification
+
+Completed on 28 December 2026:
+
+- GitHub Actions documentation checks passed.
+- Skill metadata and package-builder test workflows passed.
+- Release-candidate package build completed and uploaded as workflow artifact 18025998756.
+- All four generated ZIPs were inspected. The combined pack contains three uniquely named SKILL.md files; each standalone archive contains one root SKILL.md.
+- Local eight-point heuristic preflight returned PASS for all four ZIPs with no findings.
+- SHA-256 values in the package manifest were independently recomputed and matched.
+- The package builder uses normalised ZIP timestamps and ordering for reproducible output.
+
+This verification is repository-level evidence only. It does not certify agent behaviour, rights ownership, creator identity, tax treatment or Agensi acceptance.
 
 ## Current creator location and payout path
 
-Agensi's current payout documentation lists Stripe Connect for the EEA, UK, Switzerland, Gibraltar, US and Canada, and Zoneless for other countries. India therefore appears to use the Zoneless route under the current documentation. This is not proof that an individual account will pass Zoneless verification. Complete the official onboarding and confirm eligibility before setting a paid listing live.
+Agensi's current payout documentation lists Stripe Connect for the EEA, UK, Switzerland, Gibraltar, US and Canada, and Zoneless for other countries. India therefore appears to use the Zoneless route under the current documentation. This is not proof that an individual account will pass Zoneless verification. Complete official onboarding and confirm eligibility before setting a paid listing live.
 
-USDC payouts use the Solana network. Wallet transfers are irreversible. The creator must verify wallet compatibility, identity checks, tax reporting obligations and any local legal requirements before enabling this route.
+USDC payouts use the Solana network. Wallet transfers are irreversible. The creator must verify wallet compatibility, identity checks, tax reporting obligations and local legal requirements before enabling this route.
 
 ## Product-specific controls
 
 - ALFRED Core is excluded from every package.
-- No private runtime, credentials, model weights, personal data, logs or unrelated repository assets.
-- No external download, clone-and-run, remote installer or hosted server dependency.
-- No scripts or binaries are required by the current three skills.
+- No private runtime, credentials, model weights, personal data, logs or unrelated repository assets are included.
+- No external download, clone-and-run, remote installer or hosted server dependency is required.
+- No scripts or binaries are included in customer ZIPs.
 - Skills must clearly state when host tools are unavailable.
 - A skill must not claim that an action, source inspection or test occurred unless the host confirms it.
 - Local preflight checks are advisory. Only Agensi can provide the official scan score and manual approval.
 
 ## Open gates before a paid submission
 
-1. Confirm the creator's exact legal name and seller profile details.
-2. Complete Zoneless identity and payout verification if India remains the creator's country of residence.
-3. Check listing-name uniqueness in Agensi.
-4. Run local package, metadata, file-type, path, secret and prompt-injection checks.
-5. Test all three skills on named agent hosts and model versions with recorded results.
-6. Review third-party intellectual property and ensure all package content is original or properly licensed.
-7. Confirm current Agensi Terms, refund exposure, revenue split and self-billing details.
-8. Obtain qualified legal and tax review where needed.
-9. Owner approval is required before upload, paid publication, pricing or release.
+1. Confirm the creator's legal seller identity and complete Creator Mode/profile onboarding.
+2. Complete payout identity verification and confirm the method is enabled for the creator's account.
+3. Check listing-name uniqueness in the signed-in Agensi dashboard.
+4. Test all three skills on the intended agent hosts and model versions, with at least two recorded runs per case and host.
+5. Review third-party intellectual property and ensure the creator has sufficient rights to distribute every included item.
+6. Confirm current Agensi Terms, refund exposure, revenue split and self-billing details.
+7. Obtain qualified legal and India tax/GST review where needed.
+8. Submit the exact release candidate for Agensi's official security scan and manual review.
+9. Obtain the owner's explicit approval before paid publication, pricing or final release.
 
 ## Primary sources
 
