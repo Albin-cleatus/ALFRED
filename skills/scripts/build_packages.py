@@ -45,6 +45,22 @@ def add_text(archive: zipfile.ZipFile, arcname: str, source: Path) -> None:
         raise SystemExit(f"Unsafe package path: {arcname}")
     archive.write(source, arcname)
 
+def add_references(archive: zipfile.ZipFile, base: str, skill_dir: Path) -> None:
+    references = skill_dir / "references"
+    if not references.exists():
+        return
+    if references.is_symlink() or not references.is_dir():
+        raise SystemExit(f"Invalid references directory: {references}")
+    for source in sorted(references.rglob("*")):
+        if source.is_symlink():
+            raise SystemExit(f"Symlink not permitted: {source}")
+        if source.is_dir():
+            continue
+        if source.suffix.lower() != ".md":
+            raise SystemExit(f"Only Markdown references may be packaged: {source}")
+        relative = source.relative_to(skill_dir).as_posix()
+        arcname = relative if base == "." else f"{base}/{relative}"
+        add_text(archive, arcname, source)
 def verify_package(path: Path, expected_skills: int) -> None:
     if path.stat().st_size > 50 * 1024 * 1024:
         raise SystemExit(f"Package exceeds Agensi 50 MB limit: {path.name}")
@@ -96,6 +112,7 @@ def main() -> int:
             archive.writestr("SKILL.md", text)
             archive.writestr("README.md", README)
             archive.writestr("COPYRIGHT-NOTICE.md", COPYRIGHT.read_text(encoding="utf-8"))
+            add_references(archive, ".", skill_path.parent)
         verify_package(output, 1)
         outputs.append(output)
         skill_sources.append((f"{item['id']}/SKILL.md", skill_path))
@@ -107,6 +124,7 @@ def main() -> int:
         archive.writestr("COPYRIGHT-NOTICE.md", COPYRIGHT.read_text(encoding="utf-8"))
         for arcname, source in skill_sources:
             add_text(archive, arcname, source)
+            add_references(archive, arcname.split("/")[0], source.parent)
     verify_package(pack, len(skill_sources))
     outputs.append(pack)
 
