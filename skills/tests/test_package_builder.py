@@ -25,6 +25,20 @@ class PackageBuilderTests(unittest.TestCase):
         self.assertFalse(builder.safe_member("bad\\name.md"))
         self.assertFalse(builder.safe_member("bad:name.md"))
 
+
+    def test_add_references_packages_only_markdown(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            skill_dir = root / "skill"
+            refs = skill_dir / "references"
+            refs.mkdir(parents=True)
+            (refs / "template.md").write_text("Evidence template", encoding="utf-8")
+            with zipfile.ZipFile(root / "refs.zip", "w") as archive:
+                builder.add_references(archive, ".", skill_dir)
+            with zipfile.ZipFile(root / "refs.zip") as archive:
+                self.assertIn("references/template.md", archive.namelist())
+                self.assertEqual(archive.read("references/template.md").decode(), "Evidence template")
+
     def test_verify_package_accepts_valid_skill_zip(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "valid.zip"
