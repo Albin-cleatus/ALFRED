@@ -16,3 +16,20 @@ See COMMERCIAL-LICENCE.md. It is a draft requiring owner and legal review before
 
 ## Development status
 Version 0.1.0 is a development preview. Marketplace submission, pricing and commercial availability are not yet approved.
+
+## Development-preview packages
+
+The package builder creates one ZIP per skill. Each archive places `SKILL.md`
+at its root and includes a usage note, the development-preview licence status
+and the safe-use policy. SHA-256 checksums are generated alongside the ZIPs.
+
+Build locally from the repository root:
+
+```bash
+python skills/scripts/validate_skills.py
+python skills/scripts/build_packages.py
+```
+
+The generated files are written to `dist/skills/`. GitHub Actions also builds
+and uploads them as short-lived workflow artefacts for review. These are not
+approved customer downloads and must not be sold or submitted to a marketplace.
