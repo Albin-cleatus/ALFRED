@@ -1,0 +1,33 @@
+name: ALFRED Skills package build
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - ".github/workflows/skills-package-build.yml"
+  push:
+    branches:
+      - "skills/**"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skills
+        run: python skills/scripts/validate_skills.py
+      - name: Build and verify preview packages
+        run: python skills/scripts/build_packages.py
+      - name: Upload development-preview artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: alfred-skills-0.1.0-development-preview
+          path: dist/skills/
+          if-no-files-found: error
+          retention-days: 14
