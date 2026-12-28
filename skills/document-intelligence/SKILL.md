@@ -56,3 +56,9 @@ Show the formula for derived values, preserve original units and identify roundi
 
 ### Completeness checks
 Before delivery, compare the requested fields against the result. Mark every requested field as found, not stated, unreadable, ambiguous or outside scope. For tables, verify row and column alignment against the page image when extraction could have shifted cells. State whether all pages or only selected pages were inspected.
+
+
+## Included reference templates
+Use the packaged references when producing repeatable deliverables:
+- `references/evidence-ledger-template.md` for claim-level extraction.
+- `references/extraction-report-template.md` for document analysis and comparisons.
