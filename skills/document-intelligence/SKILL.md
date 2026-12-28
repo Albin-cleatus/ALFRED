@@ -33,3 +33,26 @@ Use the requested format. Otherwise provide a concise answer, key findings, evid
 
 ## Failure handling
 If a file is corrupt, scanned, password-protected, partially extracted or unsupported, identify the limitation and inspect available alternatives. Do not present partial extraction as complete. If a material chart, image or table is inaccessible, say so.
+
+## Evidence and quality controls
+
+### Evidence ledger
+For each material finding, use a stable identifier and record:
+- Finding ID
+- Exact source filename
+- Page, heading, table, paragraph or other locator
+- Source excerpt or faithful short paraphrase
+- Extracted value and unit
+- Evidence type: explicit, calculated, inferred, disputed or absent
+- Confidence and reason for uncertainty
+
+Never invent page numbers, section names or quotations. If the host cannot provide a reliable locator, say Locator unavailable and explain why.
+
+### Structured output
+For comparisons, use a row per criterion with columns: criterion, source A, source B, difference, evidence locations, disposition and unresolved question. For extraction, use one row per requested field. Keep source text separate from interpretation.
+
+### Arithmetic and validation
+Show the formula for derived values, preserve original units and identify rounding. Independently recalculate material totals when tools permit. Do not use a derived figure to overwrite a source value. Recheck dates, currencies, decimal separators, negative signs, table headers and footnotes.
+
+### Completeness checks
+Before delivery, compare the requested fields against the result. Mark every requested field as found, not stated, unreadable, ambiguous or outside scope. For tables, verify row and column alignment against the page image when extraction could have shifted cells. State whether all pages or only selected pages were inspected.
