@@ -1,38 +1,44 @@
 # ALFRED Skills release checklist
 
-## Product
+## Product and host behaviour
 - [ ] Each skill has clear triggers and standalone instructions.
-- [ ] Host requirements and limitations are stated.
-- [ ] Examples and acceptance tests are included.
-- [ ] No unsupported accuracy or compatibility claims.
+- [ ] Host requirements, tool dependencies and limitations are stated.
+- [ ] Acceptance and adversarial-input cases pass on each named supported host.
+- [ ] Every critical evaluation case passes at least twice per host/model combination.
+- [ ] Non-critical cases meet the evaluation protocol threshold.
+- [ ] No unsupported accuracy, autonomy or compatibility claims.
 
 ## Security and intellectual property
 - [ ] No credentials, personal data, private logs or ALFRED Core assets.
-- [ ] Prompt-injection scenarios tested.
-- [ ] Third-party assets and licences reviewed.
+- [ ] Package contents and repository history reviewed for secrets and private material.
+- [ ] Prompt-injection and untrusted-input scenarios tested.
+- [ ] Third-party text, code, assets, datasets, trademarks and licences reviewed.
+- [ ] Creator has sufficient rights to distribute every included item.
 - [ ] Owner-approved commercial licence included.
-- [ ] Marketplace agreement reviewed for IP grant, exclusivity, sublicensing, takedowns, refunds, fees and payouts.
+- [ ] Agensi terms reviewed for IP grant, exclusivity, sublicensing, takedowns, refunds, fees and payouts.
 
-## Packaging
+## Packaging and reproducibility
 - [ ] One ZIP per skill, with SKILL.md at archive root.
-- [ ] ZIP opens and contains only intended files.
-- [ ] Metadata parses and package name/version match listing.
-- [ ] SHA-256 checksums recorded.
+- [ ] Combined ZIP contains uniquely named SKILL.md files.
+- [ ] ZIP opens and contains only intended text files.
+- [ ] Metadata, file count, size, paths and checksums validated.
+- [ ] Rebuilding from the same source produces identical package hashes.
 - [ ] Release notes and support contact prepared.
 
-## Publication
-- [ ] Listing description and images checked.
-- [ ] Price, tax and payout settings confirmed by owner.
-- [ ] Owner explicitly approves submission.
-- [ ] No publication or merge without owner approval.
+## Agensi submission
+- [ ] Creator Mode and profile completed in Agensi.
+- [ ] Listing name checked in the signed-in dashboard.
+- [ ] Listing fields meet current character and function-count limits.
+- [ ] Listing claims match the exact submitted package.
+- [ ] No prohibited off-platform links or alternative purchase paths in listing copy.
+- [ ] Official Agensi security scan passed.
+- [ ] Agensi manual review approved the listing.
 
+## Paid publication
+- [ ] Legal seller identity and creator verification completed directly with Agensi.
+- [ ] Payout method enabled and verified.
+- [ ] India tax/GST treatment reviewed by a qualified CA.
+- [ ] Trademark and third-party IP review completed.
+- [ ] Owner explicitly approves price, terms and paid publication.
 
-## Agensi-specific release gates
-- [ ] Combined skill-pack ZIP has three valid SKILL.md files, each with unique name and description.
-- [ ] ZIP is below 50 MB and 1,000 files; contains no binaries, symlinks, dependencies, caches or unsafe paths.
-- [ ] Listing includes 3 to 6 accurate verb-led functions and all required form fields.
-- [ ] Listing contains no prohibited off-platform links or alternative purchase paths.
-- [ ] Creator attribution and legal seller identity are accurate and consistent.
-- [ ] Agensi creator payout identity check is complete before paid publication.
-- [ ] Local preflight and behavioural evaluation evidence are retained.
-- [ ] Official Agensi security scan and manual review have passed.
+Do not mark external checks complete based on repository tests. Do not merge, publish, price or submit until the relevant owner and external gates are satisfied.
