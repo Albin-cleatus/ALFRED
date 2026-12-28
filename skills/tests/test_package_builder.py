@@ -1,4 +1,5 @@
-"""Unit tests for the ALFRED Skills package preflight checks."""
+"""Unit tests for ALFRED Skills package construction and validation."""
+import hashlib
 import importlib.util
 import tempfile
 import unittest
@@ -9,6 +10,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build_packages.py"
 SPEC = importlib.util.spec_from_file_location("alfred_build_packages", SCRIPT)
 builder = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(builder)
+
 
 class PackageBuilderTests(unittest.TestCase):
     def test_safe_member_accepts_normal_skill_path(self):
@@ -24,7 +26,6 @@ class PackageBuilderTests(unittest.TestCase):
         self.assertFalse(builder.safe_member("-leading.md"))
         self.assertFalse(builder.safe_member("bad\\name.md"))
         self.assertFalse(builder.safe_member("bad:name.md"))
-
 
     def test_add_references_packages_only_markdown(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -43,7 +44,10 @@ class PackageBuilderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "valid.zip"
             with zipfile.ZipFile(path, "w") as archive:
-                archive.writestr("SKILL.md", "---\nname: test\ndescription: test skill\n---\nInstructions.")
+                archive.writestr(
+                    "SKILL.md",
+                    "---\nname: test-skill\ndescription: A sufficiently descriptive test skill for validation.\n---\nInstructions.",
+                )
             builder.verify_package(path, 1)
 
     def test_verify_package_rejects_missing_skill(self):
@@ -58,10 +62,44 @@ class PackageBuilderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "binary.zip"
             with zipfile.ZipFile(path, "w") as archive:
-                archive.writestr("SKILL.md", "instructions")
+                archive.writestr(
+                    "SKILL.md",
+                    "---\nname: test-skill\ndescription: A sufficiently descriptive test skill for validation.\n---\nInstructions.",
+                )
                 archive.writestr("payload.bin", b"not text")
             with self.assertRaises(SystemExit):
                 builder.verify_package(path, 1)
+
+    def test_verify_package_rejects_invalid_frontmatter(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "invalid.zip"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("SKILL.md", "Instructions without metadata")
+            with self.assertRaises(SystemExit):
+                builder.verify_package(path, 1)
+
+    def test_verify_package_rejects_duplicate_skill_names(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "duplicate.zip"
+            skill = "---\nname: duplicate-skill\ndescription: A sufficiently descriptive test skill for validation.\n---\nInstructions."
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("one/SKILL.md", skill)
+                archive.writestr("two/SKILL.md", skill)
+            with self.assertRaises(SystemExit):
+                builder.verify_package(path, 2)
+
+    def test_zip_members_are_deterministic(self):
+        payload = b"stable package content"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            hashes = []
+            for filename in ("one.zip", "two.zip"):
+                path = root / filename
+                with zipfile.ZipFile(path, "w") as archive:
+                    builder.add_bytes(archive, "README.md", payload)
+                hashes.append(hashlib.sha256(path.read_bytes()).hexdigest())
+            self.assertEqual(hashes[0], hashes[1])
+
 
 if __name__ == "__main__":
     unittest.main()
