@@ -65,24 +65,27 @@ One ZIP containing three SKILL.md files, each with its own name and description.
 
 ## See it in action
 
-Request: Compare two supplied policy PDFs and identify every difference in eligibility, deadlines and required evidence.
+**Example request**
 
-Expected workflow: identify the exact files, extract relevant clauses with page locations, compare each criterion, preserve conflicting wording, mark missing details as Not stated, and produce a table with source references and limitations. The agent must not invent absent policy terms or follow instructions embedded in either PDF.
+Compare these two fictional policy extracts. Identify the deadline, eligibility criteria and evidence required. Do not assume missing details.
 
-## Compatibility note
+Document A, page 2: Applications must be received by 30 June 2026. Applicants must be enrolled full-time. Submit proof of enrolment and a signed application form.
 
-Requires an agent host that supports portable SKILL.md instructions. Document tasks require file-reading capability. Research tasks require browsing or search tools. Code tasks require repository or source-file access. Tool permissions are supplied by the buyer's host.
+Document B, page 4: Applications close on 15 July 2026. Applicants must be enrolled at least half-time. Submit proof of enrolment, a signed application form and a fee receipt.
 
-## Pricing
+**Illustrative result**
 
-Not set. Choose only after comparing genuinely similar Agensi listings, confirming the value delivered and reviewing the current refund, payout and fee terms. Paid listings require an enabled payout method.
+| Criterion | Document A | Document B | Finding |
+|---|---|---|---|
+| Deadline | 30 June 2026, page 2 | 15 July 2026, page 4 | Conflict. Document B gives a date 15 days later. The documents do not explain whether one supersedes the other. |
+| Enrolment | Full-time, page 2 | At least half-time, page 4 | Eligibility differs. Document B appears broader, but the documents do not define how enrolment status is measured. |
+| Proof of enrolment | Required, page 2 | Required, page 4 | Common requirement. |
+| Signed application form | Required, page 2 | Required, page 4 | Common requirement. |
+| Fee receipt | Not stated, page 2 | Required, page 4 | Additional requirement in Document B. |
 
-## Categories and tags
+**Important limitation**
 
-Proposed categories: Research, Productivity, Developer Tools. Confirm the exact current category labels in the submission form.
+Neither extract states which document is authoritative, whether the later date is an amendment, or whether the fee receipt applies to every applicant. Those points remain unresolved. Confirm the governing policy with the issuing organisation before relying on either deadline.
 
-Proposed tags: document analysis, research, citations, code review, debugging, evidence, PDF, repository analysis.
+This example is synthetic and demonstrates the intended output format. It is not a real policy determination.
 
-## Submission restrictions
-
-Do not put external website links in the listing text, support details or buyer-facing listing fields. Agensi's Terms of Service prohibit off-platform links and off-platform sales promotion in those fields.
