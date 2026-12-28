@@ -1,7 +1,7 @@
 # Creator legal, IP and tax readiness memo
 
 Prepared: 28 December 2026
-Creator attribution confirmed: Albin Cleatus
+Creator attribution supplied: Albin Cleatus
 Jurisdictional working assumption: creator is based in India. Confirm with creator and payout provider.
 
 This memo is a research checklist, not legal, tax, accounting or financial advice. It does not determine tax residence, business status, GST registration, export classification or VDA treatment.
@@ -15,7 +15,7 @@ Agensi Terms were checked on 28 December 2026. The live page says last updated 1
 - Section 6.3b: names may be rejected if they match a live listing after normalisation or are 80% or more like a proven listing of another creator.
 - Sections 6.4 and 7.1: creator receives 70% of net sale price excluding VAT/sales tax; Agensi retains 30%. Qualifying refunds, chargebacks and fraud can reverse the creator share.
 - Section 7.5: Agensi issues self-billed invoices for creator revenue share. Creator must keep legal name, business details, country and tax/VAT registration details accurate and remains responsible for own taxes.
-The repository ownership notice reflects these terms and must be checked again immediately before submission.
+The repository ownership notice reflects these terms and must be checked again immediately before submission. Creator attribution is not a substitute for verifying the legal seller identity requested by Agensi.
 
 ## 2. Identity and payout
 Agensi describes Stripe Connect or Zoneless for USDC on Solana. Zoneless is independent and may require additional information, decline or suspend payout, or require Stripe Connect instead.
@@ -34,15 +34,16 @@ GST: ask the CA who is the contractual recipient, whether the creator supplies a
 CBIC guidance says all statutory conditions must be met for export of services. GST Portal guidance says registered taxpayers using LUT for export/SEZ supplies without payment of IGST furnish Form GST RFD-11 before supply. These are not conclusions that this creator qualifies.
 
 ## 4. Intellectual property and third-party review
-Current package scope: three original ALFRED Skills instruction files; locally authored Markdown documentation and Python standard-library packaging/validation scripts; no declared third-party runtime dependency in the customer package; no model weights, binaries, credentials, API keys, private runtime, ALFRED Core code, user archives or external datasets. Synthetic fixtures are test-only and excluded from customer ZIPs.
+Current package scope: three ALFRED Skills instruction files; locally authored Markdown documentation and Python standard-library packaging/validation scripts; no declared third-party runtime dependency in the customer package; no model weights, binaries, credentials, API keys, private runtime, ALFRED Core code, user archives or external datasets. Synthetic fixtures are test-only and excluded from customer ZIPs.
 Before submission: preserve authoring and commit history; review every copied phrase, sample, icon, logo, screenshot, dataset and code snippet for provenance/licence; do not imply third-party endorsement; confirm no contributor/employer/college agreement claims rights; clear ALFRED brand rights separately from copyright ownership.
+The source files and package structure were reviewed in this release-candidate build, but this is not a complete independent legal opinion or trademark clearance.
 
 ### Trademark warning
 A web search surfaced a third-party database report of an Indian pending application for the word mark ALFRED AI in Class 42, filed 8 October 2026. This is not an official Registry record and has not been independently verified. The official IP India public-search portal requires interactive verification and was not completed. A trademark professional should search exact, phonetic and similar marks in relevant classes and markets before commercial brand use. ALFRED is not cleared by this memo.
 
 ## 5. Security review status
-A local heuristic preflight scanner and unit tests are being added to CI. They are advisory only and cannot guarantee detection of every malicious pattern or replace Agensi's official scan and manual review.
-Agensi's eight checks: file structure, file types, dangerous commands, secrets, environment-variable harvesting, network access, obfuscation and prompt injection. No official Agensi scan has been run.
+The 0.2.0-rc.1 release candidate passed the local eight-point heuristic preflight on all four generated packages with no findings. Package metadata, unique skill names, file types, symlinks, paths, UTF-8 and archive integrity were also validated. Automated unit tests passed in GitHub Actions.
+These are advisory local checks only. They cannot guarantee detection of every malicious pattern and do not replace Agensi's official scan or manual review. No official Agensi scan has been run.
 
 ## 6. Official references
 - Agensi Terms: https://www.agensi.io/terms
@@ -57,4 +58,4 @@ Agensi's eight checks: file structure, file types, dangerous commands, secrets, 
 - IP India trademark public search: https://tmrsearch.ipindia.gov.in/tmrpublicsearch/
 
 ## 7. Release decision
-Do not accept paid orders until payout status is enabled, a CA confirms tax/GST treatment and records, trademark/IP counsel reviews ALFRED naming risk and third-party materials, and Agensi's official scan and manual review pass. Cross-host evaluation must also be completed and documented.
+Do not accept paid orders until payout status is enabled, a CA confirms tax/GST treatment and records, trademark/IP counsel reviews ALFRED naming risk and third-party materials, intended host evaluations are completed, and Agensi's official scan and manual review pass.
