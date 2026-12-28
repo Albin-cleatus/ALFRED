@@ -19,7 +19,7 @@ Version 0.1.0 is a development preview. Marketplace submission, pricing and comm
 
 ## Development-preview packages
 
-The package builder creates one ZIP per skill and one combined three-skill pack. Each standalone archive places `SKILL.md` at its root. The combined pack contains three independently named SKILL.md files in separate folders. All packages include a README and creator copyright notice. SHA-256 checksums are generated alongside the ZIPs.
+The package builder creates one ZIP per skill and one combined three-skill pack. Each standalone archive places `SKILL.md` at its root and includes its Markdown reference templates. The combined pack contains three independently named SKILL.md files in separate folders with their references. All packages include a README and creator copyright notice. SHA-256 checksums are generated alongside the ZIPs.
 
 Build locally from the repository root:
 
