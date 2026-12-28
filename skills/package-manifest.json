@@ -1,8 +1,8 @@
 {
   "product": "ALFRED Skills",
-  "release": "0.1.0",
-  "status": "development",
-  "licence": "Proprietary commercial licence; draft pending owner and legal review",
+  "release": "0.2.0-rc.1",
+  "status": "release-candidate",
+  "licence": "Proprietary commercial licence; owner approval and qualified legal review required before sale",
   "core_included": false,
   "packages": [
     {
@@ -10,7 +10,7 @@
       "path": "document-intelligence/SKILL.md",
       "standalone": true,
       "requires": [
-        "Compatible agent host",
+        "Compatible agent host with SKILL.md support",
         "Authorised access to user-provided documents"
       ]
     },
@@ -19,7 +19,7 @@
       "path": "research-intelligence/SKILL.md",
       "standalone": true,
       "requires": [
-        "Compatible agent host",
+        "Compatible agent host with SKILL.md support",
         "Authorised browsing or research tools for web research"
       ]
     },
@@ -28,7 +28,7 @@
       "path": "code-intelligence/SKILL.md",
       "standalone": true,
       "requires": [
-        "Compatible agent host",
+        "Compatible agent host with SKILL.md support",
         "Authorised repository access for codebase inspection"
       ]
     }
