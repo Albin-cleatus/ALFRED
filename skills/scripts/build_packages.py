@@ -18,6 +18,7 @@ MAX_BYTES = 50 * 1024 * 1024
 MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024
 MAX_FILES = 1000
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
+FORBIDDEN_SCALAR_STARTS = (124, 62, 38, 42, 33, 123, 125, 91, 93, 44, 39, 34, 37, 64, 96)
 
 README = """# ALFRED Intelligence Skills
 
@@ -52,11 +53,7 @@ def safe_member(name: str) -> bool:
     if path.is_absolute() or ".." in path.parts or not path.parts or path.as_posix() != name:
         return False
     allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ._-")
-    return all(
-        part and part not in {".", ".."} and not part.startswith("-")
-        and all(char in allowed for char in part)
-        for part in path.parts
-    )
+    return all(part and part not in {".", ".."} and not part.startswith("-") and all(char in allowed for char in part) for part in path.parts)
 
 
 def add_bytes(archive: zipfile.ZipFile, arcname: str, data: bytes) -> None:
@@ -94,7 +91,7 @@ def add_references(archive: zipfile.ZipFile, base: str, skill_dir: Path) -> None
 
 
 def validate_skill_text(text: str, member: str) -> str:
-    match = re.match(r"\\A---\\r?\\n(.*?)(?:\\r?\\n)---(?:\\r?\\n|\\Z)", text, re.S)
+    match = re.match(r"\A---\r?\n(.*?)(?:\r?\n)---(?:\r?\n|\Z)", text, re.S)
     if not match:
         raise SystemExit(f"Missing or malformed YAML frontmatter: {member}")
     scalars: dict[str, str] = {}
@@ -102,30 +99,32 @@ def validate_skill_text(text: str, member: str) -> str:
     scalar_keys = {"name", "description", "summary", "version"}
     list_keys = {"tags", "keywords", "use_cases"}
     active_list: str | None = None
+
     for line in match.group(1).splitlines():
-        item = re.fullmatch(r"  - ([^\\s].*?)", line)
+        item = re.fullmatch(r"  - (\S.*?)", line)
         if item and active_list:
             value = item.group(1)
-            if value != value.strip() or value[0] in "|>&*!{}[],'\\"%@`":
+            if value != value.strip() or ord(value[0]) in FORBIDDEN_SCALAR_STARTS:
                 raise SystemExit(f"Invalid YAML list scalar in {member}")
             lists[active_list].append(value)
             continue
-        field = re.fullmatch(r"([a-z_]+):(?:[ \\t]*(.*))?", line)
+        field = re.fullmatch(r"([a-z_]+):[ \t]*(.*)", line)
         if not field:
             raise SystemExit(f"Malformed YAML frontmatter in {member}: {line!r}")
         key, value = field.groups()
         if key in list_keys:
-            if key in lists or value not in (None, ""):
+            if key in lists or value:
                 raise SystemExit(f"Invalid or duplicate list field {key} in {member}")
             lists[key] = []
             active_list = key
             continue
         active_list = None
-        if key not in scalar_keys or key in scalars or not value or value != value.strip() or "\\t" in value:
+        if key not in scalar_keys or key in scalars or not value or value != value.strip() or "\t" in value:
             raise SystemExit(f"Unknown, duplicate or invalid frontmatter field {key} in {member}")
-        if value[0] in "|>&*!{}[],'\\"%@`" or value in {"null", "Null", "NULL", "~"}:
+        if ord(value[0]) in FORBIDDEN_SCALAR_STARTS or value in {"null", "Null", "NULL", "~"}:
             raise SystemExit(f"Invalid plain YAML scalar {key} in {member}")
         scalars[key] = value
+
     if not {"name", "description"}.issubset(scalars):
         raise SystemExit(f"Frontmatter must contain name and description: {member}")
     name, description = scalars["name"], scalars["description"]
@@ -135,7 +134,7 @@ def validate_skill_text(text: str, member: str) -> str:
         raise SystemExit(f"Invalid skill description length in {member}")
     if "summary" in scalars and not 20 <= len(scalars["summary"]) <= 300:
         raise SystemExit(f"Invalid summary length in {member}")
-    if "version" in scalars and not re.fullmatch(r"\\d+\\.\\d+\\.\\d+", scalars["version"]):
+    if "version" in scalars and not re.fullmatch(r"\d+\.\d+\.\d+", scalars["version"]):
         raise SystemExit(f"Invalid version in {member}; expected X.Y.Z")
     for key, values in lists.items():
         if not values or len(values) != len(set(values)):
@@ -156,17 +155,12 @@ def verify_package(path: Path, expected_skills: int, require_root_skill: bool = 
                 raise SystemExit(f"Package exceeds Agensi 1,000-file limit: {path.name}")
             if len(names) != len(set(names)):
                 raise SystemExit(f"Duplicate ZIP members: {path.name}")
-            if require_root_skill and "SKILL.md" not in names:
-                raise SystemExit(f"Standalone package must contain root-level SKILL.md: {path.name}")
-
             skill_members = [name for name in names if PurePosixPath(name).name == "SKILL.md"]
             if len(skill_members) != expected_skills:
                 raise SystemExit(f"Unexpected SKILL.md count in {path.name}")
             if require_root_skill and skill_members != ["SKILL.md"]:
-                raise SystemExit(f"Standalone package must have exactly one root SKILL.md: {path.name}")
-
-            total_uncompressed = sum(item.file_size for item in infos)
-            if total_uncompressed > MAX_UNCOMPRESSED_BYTES:
+                raise SystemExit(f"Standalone package must contain exactly one root-level SKILL.md: {path.name}")
+            if sum(item.file_size for item in infos) > MAX_UNCOMPRESSED_BYTES:
                 raise SystemExit(f"Package expands beyond the 100 MB safety limit: {path.name}")
 
             skill_names: list[str] = []
@@ -183,16 +177,16 @@ def verify_package(path: Path, expected_skills: int, require_root_skill: bool = 
                 if not item.filename.lower().endswith(".md"):
                     raise SystemExit(f"Non-Markdown payload not permitted: {item.filename}")
                 try:
-                    text = archive.read(item).decode("utf-8")
+                    content = archive.read(item).decode("utf-8")
                 except UnicodeDecodeError as error:
                     raise SystemExit(f"Invalid UTF-8 in {item.filename}: {error}") from error
                 if PurePosixPath(item.filename).name == "SKILL.md":
-                    skill_names.append(validate_skill_text(text, item.filename))
+                    skill_names.append(validate_skill_text(content, item.filename))
             if len(skill_names) != len(set(skill_names)):
                 raise SystemExit(f"Duplicate skill names in {path.name}")
-            bad = archive.testzip()
-            if bad:
-                raise SystemExit(f"Corrupt ZIP member {bad}: {path.name}")
+            corrupt_member = archive.testzip()
+            if corrupt_member:
+                raise SystemExit(f"Corrupt ZIP member {corrupt_member}: {path.name}")
     except (zipfile.BadZipFile, OSError, EOFError, RuntimeError) as error:
         raise SystemExit(f"Cannot safely inspect package {path.name}: {error}") from error
 
@@ -223,7 +217,6 @@ def main() -> int:
         raise SystemExit("Refusing to package: core_included must be false")
     if not COPYRIGHT.is_file():
         raise SystemExit("Missing creator ownership notice")
-
     packages = manifest.get("packages", [])
     if not packages or len(packages) > 50:
         raise SystemExit("Manifest must contain 1 to 50 skills")
@@ -232,8 +225,6 @@ def main() -> int:
         raise SystemExit("Release must use the explicit X.Y.Z-rc.N candidate format")
 
     DIST.mkdir(parents=True, exist_ok=True)
-    # Remove only generated ZIPs and the generated checksum file to prevent stale
-    # packages from an earlier release being uploaded with the current artifact.
     for old_package in DIST.glob("*.zip"):
         old_package.unlink()
     sums = DIST / "SHA256SUMS.txt"
@@ -244,7 +235,6 @@ def main() -> int:
     skill_sources: list[tuple[str, Path]] = []
     package_ids: set[str] = set()
     source_paths: set[Path] = set()
-
     for item in packages:
         if not isinstance(item, dict):
             raise SystemExit("Each manifest package must be an object")
@@ -252,7 +242,6 @@ def main() -> int:
         if not re.fullmatch(r"[a-z0-9-]+", package_id) or package_id in package_ids:
             raise SystemExit(f"Invalid or duplicate package id: {package_id}")
         package_ids.add(package_id)
-
         skill_path = safe_source_path(item.get("path", ""))
         if skill_path in source_paths or skill_path.name != "SKILL.md":
             raise SystemExit(f"Duplicate or non-SKILL.md source path: {item.get('path')}")
@@ -260,13 +249,11 @@ def main() -> int:
         skill_text = skill_path.read_text(encoding="utf-8")
         validate_skill_text(skill_text, str(skill_path))
         output = DIST / f"{package_id}-{release}.zip"
-
         with zipfile.ZipFile(output, "w") as archive:
             add_bytes(archive, "SKILL.md", skill_text.encode("utf-8"))
             add_bytes(archive, "README.md", README.encode("utf-8"))
             add_bytes(archive, "COPYRIGHT-NOTICE.md", COPYRIGHT.read_text(encoding="utf-8").encode("utf-8"))
             add_references(archive, ".", skill_path.parent)
-
         verify_package(output, 1, require_root_skill=True)
         outputs.append(output)
         skill_sources.append((f"{package_id.removeprefix('alfred-')}/SKILL.md", skill_path))
@@ -275,17 +262,14 @@ def main() -> int:
     if not re.fullmatch(r"[a-z0-9-]+", pack_id):
         raise SystemExit(f"Invalid pack id: {pack_id}")
     pack = DIST / f"{pack_id}-{release}.zip"
-
     with zipfile.ZipFile(pack, "w") as archive:
         add_bytes(archive, "README.md", README.encode("utf-8"))
         add_bytes(archive, "COPYRIGHT-NOTICE.md", COPYRIGHT.read_text(encoding="utf-8").encode("utf-8"))
         for arcname, source in skill_sources:
             add_text(archive, arcname, source)
             add_references(archive, arcname.split("/")[0], source.parent)
-
     verify_package(pack, len(skill_sources), require_root_skill=False)
     outputs.append(pack)
-
     sums.write_text("".join(f"{sha256(path)}  {path.name}\n" for path in outputs), encoding="utf-8")
     print(f"Built {len(outputs) - 1} standalone release-candidate packages and one combined pack.")
     for path in outputs:
