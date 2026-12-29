@@ -28,15 +28,15 @@ Research checked: 28 December 2026. Recheck the live documentation and Terms imm
 
 ## Owner decisions recorded on 28 December 2026\n\n- Listing name: ALFRED Intelligence Skills.\n- Launch model: free. No buyer price is to be set for this release.\n- Future paid-price note: USD 5 is a possible later price only; it is not authorised for this free launch.\n- Intended host evaluation targets: Claude Code, Codex CLI, Cursor and other compatible hosts. This is a target list, not a verified compatibility claim.\n- Creator ownership confirmation: the owner has confirmed that they own the submitted ALFRED Skills work and have authority to prepare the submission. This self-attestation does not replace provenance checks or third-party rights review.\n- Submission preparation authority: granted. This does not authorise acceptance of legal terms, identity verification, or public publication.\n\n## 0.2.0-rc.1 repository verification
 
-Completed on 28 December 2026:
+Completed on 28 December 2026 for commit `2c969f9e16f700aa8190ceda800ac96949c52db3` (the earlier release-candidate baseline):
 
 - GitHub Actions documentation checks passed.
 - Skill metadata and package-builder test workflows passed.
-- Release-candidate package build completed and uploaded as workflow artifact 18025998756.
+- Release-candidate package build completed and uploaded as workflow artifact 18026074357.
 - All four generated ZIPs were inspected. The combined pack contains three uniquely named SKILL.md files; each standalone archive contains one root SKILL.md.
 - Local eight-point heuristic preflight returned PASS for all four ZIPs with no findings.
 - SHA-256 values in the package manifest were independently recomputed and matched.
-- The package builder uses normalised ZIP timestamps and ordering for reproducible output.
+- The package builder uses normalised ZIP timestamps and ordering for reproducible output. A follow-up remediation branch adds stricter validation and must be revalidated independently before replacing this baseline.
 
 This verification is repository-level evidence only. It does not certify agent behaviour, rights ownership, creator identity, tax treatment or Agensi acceptance.
 
