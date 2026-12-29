@@ -1,6 +1,23 @@
 ---
 name: alfred-code-intelligence
 description: Inspect and explain software repositories, map architecture, trace execution paths, investigate bugs and prepare evidence-based code reviews or change plans. Use when the user asks to understand or assess a codebase.
+summary: Inspect software repositories, trace behaviour and prepare evidence-based code reviews.
+version: 0.2.0
+tags:
+  - code-review
+  - repository-analysis
+  - debugging
+  - software-security
+keywords:
+  - codebase inspection
+  - architecture mapping
+  - bug investigation
+  - security review
+  - test planning
+use_cases:
+  - Understand an unfamiliar repository
+  - Investigate a reproducible software defect
+  - Prepare a read-only code review and change plan
 ---
 
 # ALFRED Code Intelligence
