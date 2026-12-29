@@ -1,9 +1,11 @@
-# ALFRED Skills release checklist
+# ALFRED Skills release-readiness checklist
+
+This checklist tracks readiness only. A checked local item is not marketplace approval.
 
 ## Product and host behaviour
 - [ ] Each skill has clear triggers and standalone instructions.
 - [ ] Host requirements, tool dependencies and limitations are stated.
-- [ ] Acceptance and adversarial-input cases pass on each named supported host.
+- [ ] Acceptance and adversarial-input cases pass on each named intended host.
 - [ ] Every critical evaluation case passes at least twice per host/model combination.
 - [ ] Non-critical cases meet the evaluation protocol threshold.
 - [ ] No unsupported accuracy, autonomy or compatibility claims.
@@ -18,10 +20,10 @@
 - [ ] Agensi terms reviewed for IP grant, exclusivity, sublicensing, takedowns, refunds, fees and payouts.
 
 ## Packaging and reproducibility
-- [ ] One ZIP per skill, with SKILL.md at archive root.
-- [ ] Combined ZIP contains uniquely named SKILL.md files.
+- [ ] One ZIP per skill, with `SKILL.md` at archive root.
+- [ ] Combined ZIP contains three uniquely named `SKILL.md` files in separate directories.
 - [ ] ZIP opens and contains only intended text files.
-- [ ] Metadata, file count, size, paths and checksums validated.
+- [ ] Metadata, file count, size, paths, decompressed size and checksums validated.
 - [ ] Rebuilding from the same source produces identical package hashes.
 - [ ] Release notes and support contact prepared.
 
@@ -33,8 +35,9 @@
 - [ ] No prohibited off-platform links or alternative purchase paths in listing copy.
 - [ ] Official Agensi security scan passed.
 - [ ] Agensi manual review approved the listing.
+- [ ] Owner gives final publication approval.
 
-## Free listing publication\n- [ ] Listing model is set to free; no price is entered.\n- [ ] Creator Mode and profile completed directly in Agensi.\n- [ ] Listing name availability confirmed in the live dashboard.\n- [ ] Official Agensi security scan passed.\n- [ ] Agensi manual review approved the listing.\n- [ ] Owner gives final publication approval.\n\n## Paid publication
+## Paid publication (not authorised for this release)
 - [ ] Legal seller identity and creator verification completed directly with Agensi.
 - [ ] Payout method enabled and verified.
 - [ ] India tax/GST treatment reviewed by a qualified CA.
