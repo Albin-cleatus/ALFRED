@@ -111,9 +111,9 @@ The remediation candidate is maintained on `skills/release-readiness-remediation
 - Archive validation rejects non-canonical/traversal paths, symlinks, encrypted members, duplicate paths/names, non-Markdown payloads, invalid UTF-8, corrupt ZIPs and archives above the configured decompressed-size limit.
 - CI regression tests cover frontmatter errors, symlinks, nested standalone skills, path traversal and corrupt archives.
 - CI runs the build and local eight-point heuristic preflight. CI rebuilt the complete package set twice and compared the generated SHA-256 manifests; the comparison passed.
-- The latest inspected build artifact is `alfred-skills-0.2.0-rc.2` (PR workflow run 52541175400; artifact 18151199908; PR head `4b94319a42cb237d4ac136d6f39ea8b9a280afa2`). The outer ZIP and all four inner ZIPs opened successfully; embedded SHA-256 values matched independently recomputed hashes.
+- The latest inspected build artifact is `alfred-skills-0.2.0-rc.2` (push workflow run 52541388365; artifact 18152259742; PR head `83fb46888b225c8c5d96750c844fa437c7a5ee4b`). The outer ZIP and all four inner ZIPs opened successfully; embedded SHA-256 values matched independently recomputed hashes.
 
 These are local repository checks, not Agensi's official scan or manual approval. Host compatibility, IP provenance, legal clearance, owner decisions and external creator onboarding remain open.
 
-- Latest PR checks on the current head: package build/security preflight passed (run 52541175400), validation passed (run 52541175506), and documentation checks passed (run 52541175389).
+- Latest checks for the current remediation head: package build/security preflight passed (run 52541388365), validation passed on push (run 52541377368), and documentation checks passed (run 52541388222). The corresponding PR package and documentation checks also passed.
 - The package workflow ran 21 unit tests successfully and passed the full-package reproducibility comparison.
