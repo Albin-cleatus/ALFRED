@@ -24,7 +24,7 @@ This checklist tracks readiness only. A checked local item is not marketplace ap
 - [x] Combined ZIP contains three uniquely named `SKILL.md` files in separate directories.
 - [x] ZIP opens and contains only intended text files.
 - [x] Metadata, file count, size, paths, decompressed size and checksums validated.
-- [ ] Rebuilding from the same source produces identical package hashes (full-package CI comparison pending).
+- [x] Rebuilding from the same source produces identical package hashes (full-package CI comparison passed).
 - [ ] Release notes and support contact prepared.
 
 ## Agensi submission
