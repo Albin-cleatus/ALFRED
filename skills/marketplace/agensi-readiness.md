@@ -100,3 +100,17 @@ USDC payouts use the Solana network. Wallet transfers are irreversible. The crea
 - Security and Trust & Safety: https://www.agensi.io/docs/security
 - Earnings and payouts: https://www.agensi.io/docs/earnings-and-payouts
 - Creator FAQ: https://www.agensi.io/docs/creator-faq
+
+## 0.2.0-rc.2 remediation verification
+
+The remediation candidate is maintained on `skills/release-readiness-remediation` and proposed in draft PR #8. Its current verification evidence is recorded against the exact PR head and latest successful build artifact; re-check the PR checks after every subsequent commit.
+
+- Optional Agensi listing metadata (`summary`, `version`, `tags`, `keywords`, `use_cases`) is included in each skill's frontmatter in addition to required `name` and `description`.
+- The local validator and package builder validate the supported metadata subset.
+- Standalone ZIP verification requires exactly one root-level `SKILL.md`; the combined ZIP contains three uniquely named skills in separate folders.
+- Archive validation rejects non-canonical/traversal paths, symlinks, encrypted members, duplicate paths/names, non-Markdown payloads, invalid UTF-8, corrupt ZIPs and archives above the configured decompressed-size limit.
+- CI regression tests cover frontmatter errors, symlinks, nested standalone skills, path traversal and corrupt archives.
+- CI runs the build and local eight-point heuristic preflight. A second build/hash comparison is being added to verify reproducibility of the complete packages.
+- The latest inspected build artifact is `alfred-skills-0.2.0-rc.2` (workflow run 52540954522; artifact 18151519296). The outer ZIP and all four inner ZIPs opened successfully; embedded SHA-256 values matched independently recomputed hashes.
+
+These are local repository checks, not Agensi's official scan or manual approval. Host compatibility, IP provenance, legal clearance, owner decisions and external creator onboarding remain open.
