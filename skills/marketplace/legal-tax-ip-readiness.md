@@ -1,7 +1,8 @@
 # Creator legal, IP and tax readiness memo
 
 Prepared: 28 December 2026
-Creator attribution supplied: Albin Cleatus\nOwner confirmation: on 28 December 2026, the creator confirmed ownership of the ALFRED Skills work and granted authority to prepare the Agensi submission. This is a creator attestation, not independent verification of every source, contribution or third-party right.
+Creator attribution supplied: Albin Cleatus
+Owner confirmation: on 28 December 2026, the creator confirmed ownership of the ALFRED Skills work and granted authority to prepare the Agensi submission. This is a creator attestation, not independent verification of every source, contribution or third-party right.
 Jurisdictional working assumption: creator is based in India. Confirm with creator and payout provider.
 
 This memo is a research checklist, not legal, tax, accounting or financial advice. It does not determine tax residence, business status, GST registration, export classification or VDA treatment.
