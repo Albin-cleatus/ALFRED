@@ -21,41 +21,70 @@ seen_names: set[str] = set()
 
 
 def parse_frontmatter(content: str, label: str) -> tuple[str, str] | None:
-    """Parse the deliberately small, valid YAML scalar subset used by SKILL.md."""
-    match = re.match(r"\A---\r?\n(.*?)(?:\r?\n)---(?:\r?\n|\Z)", content, re.S)
+    """Parse the project's supported, conservative YAML frontmatter subset."""
+    match = re.match(r"\\A---\\r?\\n(.*?)(?:\\r?\\n)---(?:\\r?\\n|\\Z)", content, re.S)
     if not match:
         errors.append(f"{label}: missing or malformed YAML frontmatter")
         return None
 
-    fields: dict[str, str] = {}
+    scalar_fields: dict[str, str] = {}
+    list_fields: dict[str, list[str]] = {}
+    allowed_scalars = {"name", "description", "summary", "version"}
+    allowed_lists = {"tags", "keywords", "use_cases"}
+    active_list: str | None = None
     for line_number, line in enumerate(match.group(1).splitlines(), start=2):
         if not line.strip():
             continue
-        field = re.fullmatch(r"(name|description):[ \t]*(.*)", line)
+        list_item = re.fullmatch(r"  - ([^\\s].*?)", line)
+        if list_item and active_list:
+            value = list_item.group(1)
+            if value != value.strip() or value[0] in "|>&*!{}[],'\\"%@`":
+                errors.append(f"{label}:{line_number}: invalid YAML list scalar")
+            else:
+                list_fields[active_list].append(value)
+            continue
+        field = re.fullmatch(r"([a-z_]+):(?:[ \\t]*(.*))?", line)
         if not field:
             errors.append(f"{label}:{line_number}: unsupported or malformed frontmatter field")
+            active_list = None
             continue
         key, value = field.groups()
-        if key in fields:
-            errors.append(f"{label}:{line_number}: duplicate frontmatter field {key}")
+        if key in allowed_lists:
+            if key in list_fields or value not in (None, ""):
+                errors.append(f"{label}:{line_number}: {key} must be a unique YAML block list")
+            else:
+                list_fields[key] = []
+                active_list = key
             continue
-        if not value or value != value.strip() or "\t" in value:
-            errors.append(f"{label}:{line_number}: {key} must be a non-empty single-line scalar")
+        active_list = None
+        if key not in allowed_scalars:
+            errors.append(f"{label}:{line_number}: unsupported frontmatter field {key}")
             continue
-        # This project intentionally uses plain YAML scalars, not folded or block values.
-        if value[0] in "|>&*!{}[],'\"%@`" or value in {"null", "Null", "NULL", "~"}:
+        if key in scalar_fields or not value or value != value.strip() or "\\t" in value:
+            errors.append(f"{label}:{line_number}: duplicate or invalid frontmatter scalar {key}")
+            continue
+        if value[0] in "|>&*!{}[],'\\"%@`" or value in {"null", "Null", "NULL", "~"}:
             errors.append(f"{label}:{line_number}: {key} must use a plain non-empty YAML scalar")
             continue
-        fields[key] = value
+        scalar_fields[key] = value
 
-    if set(fields) != {"name", "description"}:
-        errors.append(f"{label}: frontmatter must contain exactly name and description")
+    if not {"name", "description"}.issubset(scalar_fields):
+        errors.append(f"{label}: frontmatter must contain name and description")
         return None
-    name, description = fields["name"], fields["description"]
+    name, description = scalar_fields["name"], scalar_fields["description"]
     if len(name) > 64 or not NAME_RE.fullmatch(name):
         errors.append(f"{label}: name must be a lowercase hyphenated identifier of at most 64 characters")
     if not DESCRIPTION_MIN <= len(description) <= DESCRIPTION_MAX:
         errors.append(f"{label}: description must be between {DESCRIPTION_MIN} and {DESCRIPTION_MAX} characters")
+    if "summary" in scalar_fields and not 20 <= len(scalar_fields["summary"]) <= 300:
+        errors.append(f"{label}: summary must be between 20 and 300 characters")
+    if "version" in scalar_fields and not re.fullmatch(r"\\d+\\.\\d+\\.\\d+", scalar_fields["version"]):
+        errors.append(f"{label}: version must use X.Y.Z format")
+    for key, values in list_fields.items():
+        if not values:
+            errors.append(f"{label}: {key} must contain at least one value")
+        if len(values) != len(set(values)):
+            errors.append(f"{label}: {key} contains duplicate values")
     return name, description
 
 
