@@ -15,6 +15,7 @@ DIST = REPO / "dist" / "skills"
 MANIFEST = ROOT / "package-manifest.json"
 COPYRIGHT = ROOT / "COMMERCIAL-LICENCE.md"
 MAX_BYTES = 50 * 1024 * 1024
+MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024
 MAX_FILES = 1000
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
@@ -45,12 +46,15 @@ def sha256(path: Path) -> str:
 
 
 def safe_member(name: str) -> bool:
+    if not isinstance(name, str) or not name or "\\" in name or "\x00" in name:
+        return False
     path = PurePosixPath(name)
-    if path.is_absolute() or ".." in path.parts or not path.parts:
+    if path.is_absolute() or ".." in path.parts or not path.parts or path.as_posix() != name:
         return False
     allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ._-")
     return all(
-        part and not part.startswith("-") and all(char in allowed for char in part)
+        part and part not in {".", ".."} and not part.startswith("-")
+        and all(char in allowed for char in part)
         for part in path.parts
     )
 
@@ -73,7 +77,7 @@ def add_text(archive: zipfile.ZipFile, arcname: str, source: Path) -> None:
 
 def add_references(archive: zipfile.ZipFile, base: str, skill_dir: Path) -> None:
     references = skill_dir / "references"
-    if not references.exists():
+    if not references.exists() and not references.is_symlink():
         return
     if references.is_symlink() or not references.is_dir():
         raise SystemExit(f"Invalid references directory: {references}")
@@ -82,66 +86,113 @@ def add_references(archive: zipfile.ZipFile, base: str, skill_dir: Path) -> None
             raise SystemExit(f"Symlink not permitted: {source}")
         if source.is_dir():
             continue
-        if source.suffix.lower() != ".md":
-            raise SystemExit(f"Only Markdown references may be packaged: {source}")
+        if not source.is_file() or source.suffix.lower() != ".md":
+            raise SystemExit(f"Only regular Markdown references may be packaged: {source}")
         relative = source.relative_to(skill_dir).as_posix()
         arcname = relative if base == "." else f"{base}/{relative}"
         add_text(archive, arcname, source)
 
 
 def validate_skill_text(text: str, member: str) -> str:
-    match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    match = re.match(r"\A---\r?\n(.*?)(?:\r?\n)---(?:\r?\n|\Z)", text, re.S)
     if not match:
         raise SystemExit(f"Missing or malformed YAML frontmatter: {member}")
-    metadata = match.group(1)
-    name = re.search(r"^name:\s*([a-z0-9-]+)\s*$", metadata, re.M)
-    description = re.search(r"^description:\s*(.+)$", metadata, re.M)
-    if not name or not description or len(description.group(1).strip()) < 40:
-        raise SystemExit(f"Skill name or description is invalid: {member}")
-    return name.group(1)
+    fields: dict[str, str] = {}
+    for line in match.group(1).splitlines():
+        field = re.fullmatch(r"(name|description):[ \t]*(.*)", line)
+        if not field:
+            raise SystemExit(f"Unsupported or malformed frontmatter field in {member}: {line!r}")
+        key, value = field.groups()
+        if key in fields or not value or value != value.strip() or "\t" in value:
+            raise SystemExit(f"Duplicate or invalid frontmatter field in {member}: {key}")
+        if value[0] in "|>&*!{}[],'\"%@`" or value in {"null", "Null", "NULL", "~"}:
+            raise SystemExit(f"Frontmatter scalar must be a plain YAML value in {member}: {key}")
+        fields[key] = value
+    if set(fields) != {"name", "description"}:
+        raise SystemExit(f"Frontmatter must contain exactly name and description: {member}")
+    name, description = fields["name"], fields["description"]
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
+        raise SystemExit(f"Invalid skill name in {member}")
+    if not 40 <= len(description) <= 1024:
+        raise SystemExit(f"Invalid skill description length in {member}")
+    if not text[match.end():].strip():
+        raise SystemExit(f"Skill instructions are empty: {member}")
+    return name
 
 
-def verify_package(path: Path, expected_skills: int) -> None:
+def verify_package(path: Path, expected_skills: int, require_root_skill: bool = False) -> None:
     if path.stat().st_size > MAX_BYTES:
         raise SystemExit(f"Package exceeds Agensi 50 MB limit: {path.name}")
-    with zipfile.ZipFile(path) as archive:
-        infos = archive.infolist()
-        names = [item.filename for item in infos]
-        if len(infos) > MAX_FILES:
-            raise SystemExit(f"Package exceeds Agensi 1,000-file limit: {path.name}")
-        if len(names) != len(set(names)):
-            raise SystemExit(f"Duplicate ZIP members: {path.name}")
+    try:
+        with zipfile.ZipFile(path) as archive:
+            infos = archive.infolist()
+            names = [item.filename for item in infos]
+            if len(infos) > MAX_FILES:
+                raise SystemExit(f"Package exceeds Agensi 1,000-file limit: {path.name}")
+            if len(names) != len(set(names)):
+                raise SystemExit(f"Duplicate ZIP members: {path.name}")
+            if require_root_skill and "SKILL.md" not in names:
+                raise SystemExit(f"Standalone package must contain root-level SKILL.md: {path.name}")
 
-        skill_members = [name for name in names if PurePosixPath(name).name == "SKILL.md"]
-        if len(skill_members) != expected_skills:
-            raise SystemExit(f"Unexpected SKILL.md count in {path.name}")
+            skill_members = [name for name in names if PurePosixPath(name).name == "SKILL.md"]
+            if len(skill_members) != expected_skills:
+                raise SystemExit(f"Unexpected SKILL.md count in {path.name}")
+            if require_root_skill and skill_members != ["SKILL.md"]:
+                raise SystemExit(f"Standalone package must have exactly one root SKILL.md: {path.name}")
 
-        skill_names: list[str] = []
-        for item in infos:
-            if not safe_member(item.filename):
-                raise SystemExit(f"Unsafe ZIP member {item.filename!r}")
-            mode = item.external_attr >> 16
-            if mode & 0o170000 == 0o120000:
-                raise SystemExit(f"Symlink not permitted: {item.filename}")
-            if item.is_dir():
-                continue
-            if not item.filename.lower().endswith(".md"):
-                raise SystemExit(f"Non-Markdown payload not permitted: {item.filename}")
-            try:
-                text = archive.read(item).decode("utf-8")
-            except UnicodeDecodeError as error:
-                raise SystemExit(f"Invalid UTF-8 in {item.filename}: {error}") from error
-            if PurePosixPath(item.filename).name == "SKILL.md":
-                skill_names.append(validate_skill_text(text, item.filename))
+            total_uncompressed = sum(item.file_size for item in infos)
+            if total_uncompressed > MAX_UNCOMPRESSED_BYTES:
+                raise SystemExit(f"Package expands beyond the 100 MB safety limit: {path.name}")
 
-        if len(skill_names) != len(set(skill_names)):
-            raise SystemExit(f"Duplicate skill names in {path.name}")
-        bad = archive.testzip()
-        if bad:
-            raise SystemExit(f"Corrupt ZIP member {bad}: {path.name}")
+            skill_names: list[str] = []
+            for item in infos:
+                if not safe_member(item.filename.rstrip("/")):
+                    raise SystemExit(f"Unsafe ZIP member {item.filename!r}")
+                if item.flag_bits & 0x1:
+                    raise SystemExit(f"Encrypted ZIP members are not permitted: {item.filename}")
+                mode = item.external_attr >> 16
+                if mode & 0o170000 == 0o120000:
+                    raise SystemExit(f"Symlink not permitted: {item.filename}")
+                if item.is_dir():
+                    continue
+                if not item.filename.lower().endswith(".md"):
+                    raise SystemExit(f"Non-Markdown payload not permitted: {item.filename}")
+                try:
+                    text = archive.read(item).decode("utf-8")
+                except UnicodeDecodeError as error:
+                    raise SystemExit(f"Invalid UTF-8 in {item.filename}: {error}") from error
+                if PurePosixPath(item.filename).name == "SKILL.md":
+                    skill_names.append(validate_skill_text(text, item.filename))
+            if len(skill_names) != len(set(skill_names)):
+                raise SystemExit(f"Duplicate skill names in {path.name}")
+            bad = archive.testzip()
+            if bad:
+                raise SystemExit(f"Corrupt ZIP member {bad}: {path.name}")
+    except (zipfile.BadZipFile, OSError, EOFError, RuntimeError) as error:
+        raise SystemExit(f"Cannot safely inspect package {path.name}: {error}") from error
+
+
+def safe_source_path(relative: str) -> Path:
+    if not isinstance(relative, str) or not relative or "\\" in relative:
+        raise SystemExit(f"Invalid manifest source path: {relative!r}")
+    rel = PurePosixPath(relative)
+    if rel.is_absolute() or ".." in rel.parts or rel.as_posix() != relative:
+        raise SystemExit(f"Unsafe manifest source path: {relative!r}")
+    candidate = ROOT.joinpath(*rel.parts)
+    current = ROOT
+    for part in rel.parts:
+        current = current / part
+        if current.is_symlink():
+            raise SystemExit(f"Symlink source path not permitted: {relative}")
+    resolved = candidate.resolve()
+    if ROOT.resolve() not in resolved.parents or not resolved.is_file():
+        raise SystemExit(f"Invalid or missing skill source: {relative}")
+    return resolved
 
 
 def main() -> int:
+    if MANIFEST.is_symlink() or COPYRIGHT.is_symlink():
+        raise SystemExit("Manifest and ownership notice must not be symlinks")
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     if manifest.get("core_included") is not False:
         raise SystemExit("Refusing to package: core_included must be false")
@@ -151,26 +202,36 @@ def main() -> int:
     packages = manifest.get("packages", [])
     if not packages or len(packages) > 50:
         raise SystemExit("Manifest must contain 1 to 50 skills")
-    release = manifest["release"]
+    release = manifest.get("release", "")
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+", release):
         raise SystemExit("Release must use the explicit X.Y.Z-rc.N candidate format")
 
     DIST.mkdir(parents=True, exist_ok=True)
+    # Remove only generated ZIPs and the generated checksum file to prevent stale
+    # packages from an earlier release being uploaded with the current artifact.
+    for old_package in DIST.glob("*.zip"):
+        old_package.unlink()
+    sums = DIST / "SHA256SUMS.txt"
+    if sums.exists():
+        sums.unlink()
+
     outputs: list[Path] = []
     skill_sources: list[tuple[str, Path]] = []
     package_ids: set[str] = set()
+    source_paths: set[Path] = set()
 
     for item in packages:
-        package_id = item["id"]
-        if package_id in package_ids or not re.fullmatch(r"[a-z0-9-]+", package_id):
+        if not isinstance(item, dict):
+            raise SystemExit("Each manifest package must be an object")
+        package_id = item.get("id", "")
+        if not re.fullmatch(r"[a-z0-9-]+", package_id) or package_id in package_ids:
             raise SystemExit(f"Invalid or duplicate package id: {package_id}")
         package_ids.add(package_id)
 
-        skill_path = (ROOT / item["path"]).resolve()
-        if not skill_path.is_file() or ROOT.resolve() not in skill_path.parents:
-            raise SystemExit(f"Invalid or missing skill path: {item['path']}")
-        if skill_path.is_symlink():
-            raise SystemExit(f"Symlink skill source not permitted: {skill_path}")
+        skill_path = safe_source_path(item.get("path", ""))
+        if skill_path in source_paths or skill_path.name != "SKILL.md":
+            raise SystemExit(f"Duplicate or non-SKILL.md source path: {item.get('path')}")
+        source_paths.add(skill_path)
         skill_text = skill_path.read_text(encoding="utf-8")
         validate_skill_text(skill_text, str(skill_path))
         output = DIST / f"{package_id}-{release}.zip"
@@ -178,14 +239,10 @@ def main() -> int:
         with zipfile.ZipFile(output, "w") as archive:
             add_bytes(archive, "SKILL.md", skill_text.encode("utf-8"))
             add_bytes(archive, "README.md", README.encode("utf-8"))
-            add_bytes(
-                archive,
-                "COPYRIGHT-NOTICE.md",
-                COPYRIGHT.read_text(encoding="utf-8").encode("utf-8"),
-            )
+            add_bytes(archive, "COPYRIGHT-NOTICE.md", COPYRIGHT.read_text(encoding="utf-8").encode("utf-8"))
             add_references(archive, ".", skill_path.parent)
 
-        verify_package(output, 1)
+        verify_package(output, 1, require_root_skill=True)
         outputs.append(output)
         skill_sources.append((f"{package_id.removeprefix('alfred-')}/SKILL.md", skill_path))
 
@@ -196,23 +253,15 @@ def main() -> int:
 
     with zipfile.ZipFile(pack, "w") as archive:
         add_bytes(archive, "README.md", README.encode("utf-8"))
-        add_bytes(
-            archive,
-            "COPYRIGHT-NOTICE.md",
-            COPYRIGHT.read_text(encoding="utf-8").encode("utf-8"),
-        )
+        add_bytes(archive, "COPYRIGHT-NOTICE.md", COPYRIGHT.read_text(encoding="utf-8").encode("utf-8"))
         for arcname, source in skill_sources:
             add_text(archive, arcname, source)
             add_references(archive, arcname.split("/")[0], source.parent)
 
-    verify_package(pack, len(skill_sources))
+    verify_package(pack, len(skill_sources), require_root_skill=False)
     outputs.append(pack)
 
-    sums = DIST / "SHA256SUMS.txt"
-    sums.write_text(
-        "".join(f"{sha256(path)}  {path.name}\n" for path in outputs),
-        encoding="utf-8",
-    )
+    sums.write_text("".join(f"{sha256(path)}  {path.name}\n" for path in outputs), encoding="utf-8")
     print(f"Built {len(outputs) - 1} standalone release-candidate packages and one combined pack.")
     for path in outputs:
         print(f"{path.name}  {path.stat().st_size} bytes  sha256={sha256(path)}")
