@@ -20,11 +20,11 @@ This checklist tracks readiness only. A checked local item is not marketplace ap
 - [ ] Agensi terms reviewed for IP grant, exclusivity, sublicensing, takedowns, refunds, fees and payouts.
 
 ## Packaging and reproducibility
-- [ ] One ZIP per skill, with `SKILL.md` at archive root.
-- [ ] Combined ZIP contains three uniquely named `SKILL.md` files in separate directories.
-- [ ] ZIP opens and contains only intended text files.
-- [ ] Metadata, file count, size, paths, decompressed size and checksums validated.
-- [ ] Rebuilding from the same source produces identical package hashes.
+- [x] One ZIP per skill, with `SKILL.md` at archive root.
+- [x] Combined ZIP contains three uniquely named `SKILL.md` files in separate directories.
+- [x] ZIP opens and contains only intended text files.
+- [x] Metadata, file count, size, paths, decompressed size and checksums validated.
+- [ ] Rebuilding from the same source produces identical package hashes (full-package CI comparison pending).
 - [ ] Release notes and support contact prepared.
 
 ## Agensi submission
