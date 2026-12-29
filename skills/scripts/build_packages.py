@@ -94,27 +94,52 @@ def add_references(archive: zipfile.ZipFile, base: str, skill_dir: Path) -> None
 
 
 def validate_skill_text(text: str, member: str) -> str:
-    match = re.match(r"\A---\r?\n(.*?)(?:\r?\n)---(?:\r?\n|\Z)", text, re.S)
+    match = re.match(r"\\A---\\r?\\n(.*?)(?:\\r?\\n)---(?:\\r?\\n|\\Z)", text, re.S)
     if not match:
         raise SystemExit(f"Missing or malformed YAML frontmatter: {member}")
-    fields: dict[str, str] = {}
+    scalars: dict[str, str] = {}
+    lists: dict[str, list[str]] = {}
+    scalar_keys = {"name", "description", "summary", "version"}
+    list_keys = {"tags", "keywords", "use_cases"}
+    active_list: str | None = None
     for line in match.group(1).splitlines():
-        field = re.fullmatch(r"(name|description):[ \t]*(.*)", line)
+        item = re.fullmatch(r"  - ([^\\s].*?)", line)
+        if item and active_list:
+            value = item.group(1)
+            if value != value.strip() or value[0] in "|>&*!{}[],'\\"%@`":
+                raise SystemExit(f"Invalid YAML list scalar in {member}")
+            lists[active_list].append(value)
+            continue
+        field = re.fullmatch(r"([a-z_]+):(?:[ \\t]*(.*))?", line)
         if not field:
-            raise SystemExit(f"Unsupported or malformed frontmatter field in {member}: {line!r}")
+            raise SystemExit(f"Malformed YAML frontmatter in {member}: {line!r}")
         key, value = field.groups()
-        if key in fields or not value or value != value.strip() or "\t" in value:
-            raise SystemExit(f"Duplicate or invalid frontmatter field in {member}: {key}")
-        if value[0] in "|>&*!{}[],'\"%@`" or value in {"null", "Null", "NULL", "~"}:
-            raise SystemExit(f"Frontmatter scalar must be a plain YAML value in {member}: {key}")
-        fields[key] = value
-    if set(fields) != {"name", "description"}:
-        raise SystemExit(f"Frontmatter must contain exactly name and description: {member}")
-    name, description = fields["name"], fields["description"]
+        if key in list_keys:
+            if key in lists or value not in (None, ""):
+                raise SystemExit(f"Invalid or duplicate list field {key} in {member}")
+            lists[key] = []
+            active_list = key
+            continue
+        active_list = None
+        if key not in scalar_keys or key in scalars or not value or value != value.strip() or "\\t" in value:
+            raise SystemExit(f"Unknown, duplicate or invalid frontmatter field {key} in {member}")
+        if value[0] in "|>&*!{}[],'\\"%@`" or value in {"null", "Null", "NULL", "~"}:
+            raise SystemExit(f"Invalid plain YAML scalar {key} in {member}")
+        scalars[key] = value
+    if not {"name", "description"}.issubset(scalars):
+        raise SystemExit(f"Frontmatter must contain name and description: {member}")
+    name, description = scalars["name"], scalars["description"]
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
         raise SystemExit(f"Invalid skill name in {member}")
     if not 40 <= len(description) <= 1024:
         raise SystemExit(f"Invalid skill description length in {member}")
+    if "summary" in scalars and not 20 <= len(scalars["summary"]) <= 300:
+        raise SystemExit(f"Invalid summary length in {member}")
+    if "version" in scalars and not re.fullmatch(r"\\d+\\.\\d+\\.\\d+", scalars["version"]):
+        raise SystemExit(f"Invalid version in {member}; expected X.Y.Z")
+    for key, values in lists.items():
+        if not values or len(values) != len(set(values)):
+            raise SystemExit(f"Empty or duplicate values in {key} for {member}")
     if not text[match.end():].strip():
         raise SystemExit(f"Skill instructions are empty: {member}")
     return name
