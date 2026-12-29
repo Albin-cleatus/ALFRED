@@ -1,6 +1,23 @@
 ---
 name: alfred-document-intelligence
 description: Analyse user-provided PDFs and documents with source-grounded extraction, structured summaries, comparisons, evidence tables and report drafts. Use when the user asks to understand, extract, compare or synthesise information from supplied documents.
+summary: Extract, compare and report information from supplied documents with traceable evidence.
+version: 0.2.0
+tags:
+  - document-analysis
+  - pdf
+  - evidence-extraction
+  - document-comparison
+keywords:
+  - PDF analysis
+  - document extraction
+  - source citations
+  - evidence ledger
+  - document comparison
+use_cases:
+  - Extract dates, amounts and obligations from supplied files
+  - Compare policies, contracts or technical documents
+  - Prepare source-grounded summaries and evidence tables
 ---
 
 # ALFRED Document Intelligence
