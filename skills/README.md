@@ -20,7 +20,7 @@ The owner has selected a free initial Agensi listing under the name **ALFRED Int
 
 ## Version and release status
 
-Current version: **0.2.0-rc.1**.
+Current version: **0.2.0-rc.2**.
 
 This is a release candidate prepared for validation and possible marketplace review. It is not an Agensi-approved listing, a public production release or a guarantee of compatibility with every agent host. Do not advertise marketplace approval or accept payment until the external review, creator verification, legal and tax checks, and owner release decision are complete.
 
