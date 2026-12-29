@@ -52,6 +52,17 @@ class PackageBuilderTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     builder.add_references(archive, ".", skill_dir)
 
+    def test_frontmatter_accepts_agency_optional_listing_metadata(self):
+        text = (
+            "---\nname: test-skill\n"
+            "description: A sufficiently descriptive test skill for package validation.\n"
+            "summary: A concise summary for a marketplace listing.\n"
+            "version: 0.2.0\ntags:\n  - research\n  - evidence\n"
+            "keywords:\n  - source review\nuse_cases:\n  - Compare source claims\n"
+            "---\n# Test skill\nInstructions."
+        )
+        self.assertEqual(builder.validate_skill_text(text, "SKILL.md"), "test-skill")
+
     def test_frontmatter_rejects_duplicate_and_unknown_fields(self):
         for text in (
             "---\nname: one\nname: two\ndescription: A sufficiently descriptive test skill.\n---\nbody",
