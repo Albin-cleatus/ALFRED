@@ -91,6 +91,21 @@ USDC payouts use the Solana network. Wallet transfers are irreversible. The crea
 8. Submit the exact release candidate for Agensi's official security scan and manual review.
 9. Obtain the owner's explicit approval before paid publication, pricing or final release.
 
+
+## Direct Agensi guidance received by email on 29 December 2026
+
+Joeri Brons replied to the creator's submission questions from `joeri@agensi.io`:
+
+- Each independently listed skill should be submitted as its own listing with a ZIP containing its own root-level `SKILL.md` and valid frontmatter. The three standalone packages and three standalone listing drafts are prepared for this route.
+- Alternatively, the combined three-skill ZIP can be submitted as a single listing. It is not automatically three separate listings.
+- Agensi does not offer or promise creator certificates, badges, spotlights, interviews, newsletters or social promotion under its current creator policy. Do not imply these are available or guaranteed.
+- Featured placement is determined by demand after a listing is live and cannot be promised.
+- Search visibility depends substantially on how well the listing name, tags and description match user searches. The optional skill metadata and verb-led listing copy are prepared to support clear discovery.
+- Listing descriptions cannot link to external websites, including the creator's repository. Put the GitHub URL on the creator profile instead.
+- Only state host compatibility that has actually been verified.
+
+The reply is guidance from Agensi staff, not formal approval of any ALFRED listing. No submission or publication has occurred. The owner may choose one combined listing or three independent listings; confirm the preferred route before uploading because this affects listing count and presentation.
+
 ## Primary sources
 
 - Agensi Terms of Service: https://www.agensi.io/terms
