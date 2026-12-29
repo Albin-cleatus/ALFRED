@@ -1,6 +1,6 @@
-# Acceptance tests for ALFRED Skills 0.1
+# Acceptance tests for ALFRED Skills 0.2
 
-These manual scenarios validate only the tested behaviour and host environment.
+These manual scenarios validate only the tested behaviour and host environment. Record the host/model version and evidence using `evaluation-protocol.md`.
 
 ## Document Intelligence
 1. **Source-grounded extraction:** From a PDF with three explicit deadlines, extract all three with page references.
