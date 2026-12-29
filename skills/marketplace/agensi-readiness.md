@@ -110,7 +110,10 @@ The remediation candidate is maintained on `skills/release-readiness-remediation
 - Standalone ZIP verification requires exactly one root-level `SKILL.md`; the combined ZIP contains three uniquely named skills in separate folders.
 - Archive validation rejects non-canonical/traversal paths, symlinks, encrypted members, duplicate paths/names, non-Markdown payloads, invalid UTF-8, corrupt ZIPs and archives above the configured decompressed-size limit.
 - CI regression tests cover frontmatter errors, symlinks, nested standalone skills, path traversal and corrupt archives.
-- CI runs the build and local eight-point heuristic preflight. A second build/hash comparison is being added to verify reproducibility of the complete packages.
-- The latest inspected build artifact is `alfred-skills-0.2.0-rc.2` (workflow run 52540954522; artifact 18151519296). The outer ZIP and all four inner ZIPs opened successfully; embedded SHA-256 values matched independently recomputed hashes.
+- CI runs the build and local eight-point heuristic preflight. CI rebuilt the complete package set twice and compared the generated SHA-256 manifests; the comparison passed.
+- The latest inspected build artifact is `alfred-skills-0.2.0-rc.2` (PR workflow run 52541175400; artifact 18151199908; PR head `4b94319a42cb237d4ac136d6f39ea8b9a280afa2`). The outer ZIP and all four inner ZIPs opened successfully; embedded SHA-256 values matched independently recomputed hashes.
 
 These are local repository checks, not Agensi's official scan or manual approval. Host compatibility, IP provenance, legal clearance, owner decisions and external creator onboarding remain open.
+
+- Latest PR checks on the current head: package build/security preflight passed (run 52541175400), validation passed (run 52541175506), and documentation checks passed (run 52541175389).
+- The package workflow ran 21 unit tests successfully and passed the full-package reproducibility comparison.
