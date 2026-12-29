@@ -24,8 +24,13 @@ jobs:
         run: python skills/scripts/validate_skills.py
       - name: Run package and security scanner tests
         run: python -m unittest discover -s skills/tests -p 'test_*.py'
-      - name: Build and verify release candidate packages
+      - name: Build release candidate packages
         run: python skills/scripts/build_packages.py
+      - name: Verify reproducible package hashes
+        run: |
+          cp dist/skills/SHA256SUMS.txt /tmp/alfred-skills-first-build.sha256
+          python skills/scripts/build_packages.py
+          cmp /tmp/alfred-skills-first-build.sha256 dist/skills/SHA256SUMS.txt
       - name: Run local eight-point security preflight
         run: python skills/scripts/security_preflight.py --json dist/skills/*.zip
       - name: Upload release candidate artefacts
