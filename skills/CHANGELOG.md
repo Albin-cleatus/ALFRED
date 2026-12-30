@@ -15,3 +15,11 @@
 - Added security, contribution and acceptance-test guidance.
 - Added an Agensi listing draft.
 - Excluded ALFRED Core code, dependencies, model weights and private state.
+
+## 0.2.0-rc.1 remediation branch (unreleased)
+
+- Tightened YAML frontmatter validation and canonical package paths.
+- Added standalone root-level `SKILL.md` enforcement and archive decompression limits.
+- Hardened ZIP scanning for unsafe paths, encrypted members and corrupt archives.
+- Added regression coverage for malformed frontmatter, symlinks, path traversal and archive structure.
+- Corrected release documentation line breaks and clarified that host compatibility and marketplace approval remain unverified.

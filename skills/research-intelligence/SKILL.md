@@ -1,6 +1,23 @@
 ---
 name: alfred-research-intelligence
 description: Plan and conduct evidence-led research, verify claims across sources, compare competing explanations and produce cited research briefs. Use when the user asks to investigate a question or prepare a research report.
+summary: Conduct evidence-led research, evaluate sources and prepare cited research briefs.
+version: 0.2.0
+tags:
+  - research
+  - source-evaluation
+  - fact-checking
+  - evidence-synthesis
+keywords:
+  - research brief
+  - source verification
+  - counterevidence
+  - citations
+  - policy research
+use_cases:
+  - Investigate a question using authorised research tools
+  - Compare competing claims and sources
+  - Prepare a cited evidence brief with limitations
 ---
 
 # ALFRED Research Intelligence
