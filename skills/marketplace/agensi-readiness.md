@@ -132,3 +132,19 @@ These are local repository checks, not Agensi's official scan or manual approval
 
 - Latest checks for the current remediation head: package build/security preflight passed (run 52541388365), validation passed on push (run 52541377368), and documentation checks passed (run 52541388222). The corresponding PR package and documentation checks also passed.
 - The package workflow ran 21 unit tests successfully and passed the full-package reproducibility comparison.
+
+
+## Preliminary brand and trademark risk check — 30 December 2026
+
+A public secondary-index search surfaced a potentially relevant Indian application for the exact word mark **ALFRED AI**:
+
+- Indian application **8048921**, filed 8 October 2026, Class 42, described as covering AI consultancy, technology consultancy and AI-as-a-service; the indexed status is "Ready for Examination" and the listed applicant is Yatharth Miglani. This is an unverified secondary-source record, not a legal clearance opinion.
+- The same search surfaced other ALFRED marks in unrelated classes. Similarity and conflict depend on the actual goods/services, priority, territory and use; an unrelated-class registration does not itself decide availability.
+- The official IP India public-search entry point is linked below. Its search workflow may require OTP/CAPTCHA and the exact application status and underlying specification must be checked there.
+
+**Release gate:** Do not treat "ALFRED", "ALFRED AI" or "ALFRED Intelligence Skills" as trademark-cleared. Before public branding, have an Indian trademark professional search the exact and similar marks in relevant software/AI classes (especially Classes 9 and 42), review the US/international territories where the product will be promoted, and advise whether the existing name should be retained, qualified or changed. No trademark application or legal filing has been made.
+
+- Official IP India search guidance: https://ipindia.gov.in/trade-marks-before-you-apply-search-existing-trademarks
+- Secondary record to verify against the official register: https://www.registerkaro.in/trademark-search/alfred-ai-8048921
+
+The current Agensi creator quickstart also says to complete Creator Mode and a profile (name, bio, avatar and profile link); every new listing receives a security scan and human review. This onboarding is still not completed, and no official Agensi scan result exists for this release candidate.
